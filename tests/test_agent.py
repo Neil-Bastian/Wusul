@@ -809,3 +809,37 @@ def test_feeling_worse_after_booking_stops_everything():
     token, _ = booked("en")
     assert say(token, "The pain is stronger than before")["status"] == "booked"
     assert say(token, "I feel like I will pass out")["emergency"]
+
+
+def test_agent_steps_tell_who_acted_and_go_with_the_case():
+    token = new_case("en")
+    offer = say(token, "I have a cough")["offer"]
+    approve(token, offer["id"])
+    web.agent.clinic_reply(offer["id"], "time_gone")
+    steps = get(token)["trace"]
+    who = [(s["by"], s["kind"]) for s in steps]
+    assert who[0] == ("ai", "read") and "seconds" in steps[0]["data"]
+    assert who[2:5] == [("worker", "said"), ("code", "words"), ("ai", "safety")]
+    assert ("worker", "yes") in who and ("clinic", "clinic") in who and who.index(("clinic", "clinic")) < len(who) - 3  # it went on by itself
+    chosen = [s["data"] for s in steps if s["kind"] == "choose"]
+    assert {"search_clinics", "make_offer"} <= {d["tool"] for d in chosen} and all("seconds" in d and "model" in d for d in chosen)
+    ranked = next(s["data"]["ranking"] for s in steps if s["data"].get("ranking"))
+    assert [float(r["score"]) for r in ranked] == sorted(float(r["score"]) for r in ranked)
+    case_id = cid(token)
+    client.delete(f"/cases/{token}")
+    assert db.list_trace(case_id) == []
+
+
+def test_a_new_symptom_is_judged_with_what_was_said_before(monkeypatch):
+    token = new_case("en")
+    say(token, "I have back pain since Monday")
+    seen = []
+
+    class Spy(Fake):
+        def _safety(self, content):
+            seen.append(content)
+            return super()._safety(content)
+
+    use(monkeypatch, Spy(safety="ok"))
+    say(token, "now my feet feel strange")
+    assert "<earlier_message>I have back pain since Monday</earlier_message>" in seen[0] and seen[0].count("my feet") == 1

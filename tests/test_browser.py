@@ -330,16 +330,19 @@ def test_practice_guest_plays_all_three_sides_of_their_own_request(person):
     to_offer(page)
     to_offer(other, name="Someone")
     for p in (page, other):
-        p.click("#menu")
-        p.click("#auto")
-        p.wait_for_selector("#auto[aria-checked=false]")
-        p.click("#sheet [data-close]")
         p.click("[data-act=book]")
-        p.wait_for_timeout(500)
+        p.wait_for_timeout(300)
     page.click("#menu")
+    assert page.locator("#auto").count() == 0  # there is no switch: whoever looks at the clinic desk answers
     page.click("#sheet [data-role=clinic]")
     expect(page.locator(".flight")).to_have_count(1)  # never another guest's request
     expect(page.locator(".flight .w b")).to_have_text("Ravi")
+    page.wait_for_timeout(4000)
+    expect(page.locator(".flight")).to_have_count(1)  # it waits for the person at the desk
+    page.click(".flight [data-reply=accept]")
+    page.click("#menu")
+    page.click("#sheet [data-role=worker]")
+    page.wait_for_selector("[data-act=seen]")  # accepted by hand, at the first request
 
 
 def test_automatic_clinic_refuses_then_accepts(person):
@@ -735,14 +738,41 @@ def test_viewers_can_switch_between_phone_and_full_screen(person):
     assert size() == [390, 756]  # a wide screen starts with the phone
     to_offer(page)
     offer = page.locator(".ticket .where").inner_text()
-    page.click("[data-view=wide]")
+    page.click("#steps")  # the panel beside the app is closed first
+    page.click("#view[data-next=wide]")
     assert size() == [1280, 800] and page.locator(".ticket .where").inner_text() == offer  # the same case goes on
     page.reload()
     page.wait_for_selector(".ticket")
     assert size() == [1280, 800]  # remembered
-    page.click("[data-view=phone]")
+    page.click("#view[data-next=phone]")
     page.wait_for_timeout(900)
     box = page.locator(".ticket").bounding_box()
     assert 445 <= box["x"] and box["x"] + box["width"] <= 835  # inside the phone
     small = person()
-    expect(small.locator("#views")).to_be_hidden()  # a real phone needs no switch
+    expect(small.locator("#view")).to_be_hidden()  # a real phone needs no switch
+
+
+def test_agent_steps_show_every_decision_and_can_be_switched_off(person):
+    page = person(width=1440, height=900)
+    expect(page.locator("#trace")).to_be_visible()
+    to_offer(page)
+    steps = page.locator("#trace")
+    for text in ("I have tooth pain", "Word list: no danger words", "Emergency? No", "search_clinics(", "Clinics compared", "Offer shown"):
+        expect(steps).to_contain_text(text)
+    assert page.locator("#trace .rank").last.locator("li").count() == 3
+    page.click("[data-act=book]")
+    expect(steps).to_contain_text("Said no: that time is gone", timeout=15000)
+    page.wait_for_selector(".ticket")
+    page.click("#view")
+    expect(steps).to_be_visible()  # also in full screen, beside the app and not over it
+    a, b = steps.bounding_box(), page.locator("#stage").bounding_box()
+    assert a["x"] + a["width"] <= b["x"]
+    page.click("#steps")
+    expect(steps).to_be_hidden()
+    page.reload()
+    page.wait_for_selector(".ticket")
+    expect(steps).to_be_hidden()  # remembered
+    small = person()
+    expect(small.locator("#trace")).to_be_hidden()  # on a real phone it is closed until asked for
+    small.click("#steps")
+    expect(small.locator("#trace")).to_be_visible()

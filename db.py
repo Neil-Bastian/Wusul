@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS cases (id INTEGER PRIMARY KEY AUTOINCREMENT, data TEX
 CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, case_id INTEGER, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS offers (id INTEGER PRIMARY KEY AUTOINCREMENT, case_id INTEGER, status TEXT, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS activity (id INTEGER PRIMARY KEY AUTOINCREMENT, case_id INTEGER, tool TEXT, result TEXT, at TEXT);
+CREATE TABLE IF NOT EXISTS trace (id INTEGER PRIMARY KEY AUTOINCREMENT, case_id INTEGER, at TEXT, who TEXT, kind TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS monthly_totals (month TEXT PRIMARY KEY, completed_visits INTEGER, workers_covered INTEGER);
 CREATE TABLE IF NOT EXISTS accounts (id INTEGER PRIMARY KEY AUTOINCREMENT, role TEXT NOT NULL, username TEXT NOT NULL UNIQUE,
   secret TEXT NOT NULL, name TEXT DEFAULT '', clinic_id TEXT, guest INTEGER DEFAULT 0, auto INTEGER DEFAULT 0,
@@ -198,7 +199,7 @@ def update_case(case_id, **fields):
 def delete_case(case_id):
     """Remove the case and every row that belongs to it. Monthly totals stay."""
     with connect() as c:
-        for table in ("messages", "offers", "activity"):
+        for table in ("messages", "offers", "activity", "trace"):
             c.execute(f"DELETE FROM {table} WHERE case_id = ?", (case_id,))
         c.execute("DELETE FROM cases WHERE id = ?", (case_id,))
 
@@ -267,6 +268,26 @@ def list_activity(case_id):
     with connect() as c:
         rows = c.execute("SELECT id, tool, result, at FROM activity WHERE case_id = ? ORDER BY id", (case_id,))
         return [dict(r) for r in rows.fetchall()]
+
+
+# Agent steps: who did what, for the worker's own screen
+
+def trace(case_id, who, kind, **data):
+    """who is ai, code, worker or clinic."""
+    with connect() as c:
+        c.execute("INSERT INTO trace (case_id, at, who, kind, data) SELECT ?1, ?2, ?3, ?4, ?5 WHERE EXISTS (SELECT 1 FROM cases WHERE id = ?1)",
+                  (case_id, now().strftime("%H:%M:%S"), who, kind, json.dumps(data, ensure_ascii=False)))
+
+
+def list_trace(case_id):
+    with connect() as c:
+        rows = c.execute("SELECT * FROM trace WHERE case_id = ? ORDER BY id", (case_id,)).fetchall()
+    return [{"id": r["id"], "at": r["at"], "by": r["who"], "kind": r["kind"], "data": json.loads(r["data"])} for r in rows]
+
+
+def copy_trace(old, new):
+    with connect() as c:
+        c.execute("INSERT INTO trace (case_id, at, who, kind, data) SELECT ?, at, who, kind, data FROM trace WHERE case_id = ? ORDER BY id", (new, old))
 
 
 # Employer totals

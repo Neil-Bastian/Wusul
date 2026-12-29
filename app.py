@@ -38,7 +38,8 @@ logging.getLogger("asyncio").addFilter(
 
 MAX_AUDIO = 10 * 1024 * 1024
 MAX_IMAGE = 3_500_000  # under Claude's 5 MB limit once base64 encoded
-AUTO = {"delay": 2.0}  # seconds before the automatic clinic answers, in Practice mode only
+AT_DESK = {}  # when a practice guest last looked at the clinic desk
+AUTO = {"delay": 2.0, "patience": 40}  # seconds before the automatic clinic answers, in Practice mode only
 TIME = r"^([01]\d|2[0-3]):[0-5]\d$"
 
 
@@ -203,6 +204,7 @@ def state(case_id):
         "offer": requested[0] if requested else offer(case["shown_offer_id"]),
         "booked": offer(case["booked_offer_id"]),
         "activity": activity,
+        "trace": db.list_trace(case_id),
         "reminders": tools.reminders(case),
         "now": db.now().isoformat(timespec="seconds"),  # UAE time, so the page never uses its own clock
     }
@@ -214,6 +216,10 @@ def auto_clinic(case_id):
     if not auth.practice() or not case or not db.auto_on(case["account_id"]) or not db.list_offers(case_id, "requested"):
         return
     time.sleep(AUTO["delay"])
+    for _ in range(AUTO["patience"]):  # someone is looking at the clinic desk, so let them answer first
+        if time.time() - AT_DESK.get(case["account_id"], 0) > 5 or not db.list_offers(case_id, "requested"):
+            break
+        time.sleep(1)
     for offer in db.list_offers(case_id, "requested"):
         case = db.get_case(case_id)
         try:
@@ -451,9 +457,11 @@ async def card_photo(token: str, me: Worker, request: Request, sample: bool = Fa
     case = find(token, me)
     image, media_type = await upload(request, media.IMAGE_TYPES, MAX_IMAGE)
     limit(me, "photo", 30)
+    begun = time.monotonic()
     card, scripted = await read_photo(media.read_card, image, media_type, sample)
     find(token, me)  # deleted while the photo was being read
     problem = card["problem"]
+    db.trace(case["id"], "ai", "read", what="card", problem=problem, text="" if problem else f"{card['plan_name']}, {card['network']}", seconds=round(time.monotonic() - begun, 1))
     db.update_case(case["id"], card_pending=None if problem else card)
     key = {"unreadable": "unreadable_card", "unknown_network": "unknown_practice" if auth.practice() else problem}.get(problem, problem)
     return {"card": card, "message": agent.text_for(case, key) if problem else None, "sample": scripted}
@@ -476,8 +484,10 @@ async def prescription_photo(token: str, me: Worker, request: Request, sample: b
     case = find(token, me)
     image, media_type = await upload(request, media.IMAGE_TYPES, MAX_IMAGE)
     limit(me, "photo", 30)
+    begun = time.monotonic()
     rx, scripted = await read_photo(media.read_prescription, image, media_type, sample)
     find(token, me)  # deleted while the photo was being read
+    db.trace(case["id"], "ai", "read", what="rx", problem="unreadable" if rx["unreadable"] else None, text=", ".join(m["name"] for m in rx["medicines"]), seconds=round(time.monotonic() - begun, 1))
     db.update_case(case["id"], rx_pending=None if rx["unreadable"] else rx)
     message = agent.text_for(case, "unreadable_rx") if rx["unreadable"] else None
     return {"prescription": rx, "message": message, "sample": scripted}
@@ -518,6 +528,8 @@ def may_answer(me, offer, case):
 @app.get("/clinic/requests")
 def clinic_requests(me: Clinic):
     """Only what a clinic needs: no messages and no symptom."""
+    if me["role"] == "worker":
+        AT_DESK[me["id"]] = time.time()
     requests = []
     for o in db.list_offers(status="requested"):
         case = db.get_case(o["case_id"])

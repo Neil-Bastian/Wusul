@@ -6,20 +6,26 @@ import { ServerEngine } from './server.js';
 import { Clinic, Employer } from './desks.js';
 import { Admin, Gate } from './staff.js';
 import { Worker } from './worker.js';
+import { Trace } from './trace.js';
 import { $, Sheet, esc, icon, sheetHead, toast } from './ui.js';
 import { t } from './words.js';
 
 const root = document.documentElement;
-// Viewers on a wide screen can see Wusul as a phone or in full. The phone comes first, because that is what a worker holds.
+// Viewers on a wide screen can see Wusul as a phone or in full. One button always shows the other one.
+const viewButton = $('#view');
 function view(kind) {
-  root.classList.toggle('phone', kind === 'phone');
-  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === kind));
+  const phone = kind === 'phone', words = phone ? 'Show the full screen' : 'Show the phone';
+  root.classList.toggle('phone', phone);
+  viewButton.innerHTML = icon(phone ? 'desktop' : 'mobile');
+  viewButton.title = words;
+  viewButton.setAttribute('aria-label', words);
+  viewButton.dataset.next = phone ? 'wide' : 'phone';
   try { localStorage.setItem('wusul.view', kind); } catch { /* private window */ }
 }
 let savedView = null;
 try { savedView = localStorage.getItem('wusul.view'); } catch { /* private window */ }
 view(savedView || (root.dataset.role && root.dataset.role !== 'worker' ? 'wide' : 'phone'));
-document.addEventListener('click', event => { const b = event.target.closest('[data-view]'); if (b) view(b.dataset.view); });
+viewButton.addEventListener('click', () => view(viewButton.dataset.next));
 const ROLES = { worker: 'Worker', clinic: 'Clinic desk', employer: 'Employer' };
 const inPage = root.dataset.engine === 'practice'; // the page version has no server behind it
 const home = root.dataset.role || 'worker';
@@ -32,6 +38,7 @@ async function begin() {
   const app = { engine, scene, main, sheet, track, flood };
   const desks = { worker: new Worker(app), clinic: new Clinic(app), employer: new Employer(app), admin: new Admin(app) };
   const gate = new Gate(app);
+  const trace = home === 'worker' && engine.practice ? new Trace(engine, desks.worker) : null;
   let role = null;
 
   menu.innerHTML = engine.practice ? 'Practice' : icon('menu');
@@ -48,6 +55,7 @@ async function begin() {
     role = next;
     sheet.close();
     track.hidden = true;
+    if (trace) { trace.button.hidden = role !== 'worker'; root.classList.toggle('at-desk', role !== 'worker'); }
     svg.style.display = role === 'worker' ? '' : 'none';
     if (role !== 'worker') { root.lang = 'en'; root.dir = 'ltr'; } else if (desks.worker.state) { root.lang = desks.worker.state.language; root.dir = root.lang === 'ur' ? 'rtl' : 'ltr'; }
     main.replaceChildren();
@@ -61,7 +69,6 @@ async function begin() {
     if (engine.practice) {
       parts.push(`<p>Every person, clinic and price here is invented. ${engine.config.used_up ? 'The free live AI for today is used up, so replies follow a script until 04:00.' : engine.config.ai === 'demo' ? 'Replies follow a script, not live AI.' : 'Replies come from live AI.'}</p>`);
       if (mayLook()) parts.push(`<div class="seg" role="group" aria-label="View as">${Object.entries(ROLES).map(([id, name]) => `<button data-role="${id}" class="${id === role ? 'on' : ''}" aria-pressed="${id === role}">${name}</button>`).join('')}</div>`);
-      if (home === 'worker' && me.role) parts.push(`<button class="switch" role="switch" aria-checked="${me.auto}" id="auto"><span>Automatic clinic<small>Says no to the first request and yes to the next. Turn it off to answer at the clinic desk.</small></span><i></i></button>`);
     } else parts.push(`<p>${esc(t('test'))}</p>`);
     if (home === 'worker' && me.role) {
       parts.push(me.guest ? `<button class="go" data-act="remove-yes">${icon('again')}Start from the beginning</button>`
@@ -74,6 +81,8 @@ async function begin() {
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
     const d = button.dataset;
+    if (button.id === 'view') return;
+    if (button.id === 'steps') return trace.set(!trace.on);
     if (button === menu) return options();
     if (button.form && button.type === 'submit' && !d.act) { // Enter in a field also presses this button
       event.preventDefault();
@@ -87,7 +96,6 @@ async function begin() {
     if (d.admin) return desks.admin.act(button);
     if (button.id === 'leave') { await engine.signOut(); location.reload(); return; }
     if (d.role) { if (location.hash.slice(1) === d.role || (!location.hash && d.role === role)) return sheet.close(); location.hash = d.role; return; }
-    if (button.id === 'auto') { const on = button.getAttribute('aria-checked') !== 'true'; await engine.setAuto(on); button.setAttribute('aria-checked', on); return; }
     if (d.reply) return desks.clinic.reply(button);
     if (d.stop) return desks.worker.why(d.stop);
     if (d.act) return desks.worker.tap(d.act, d.id, button);

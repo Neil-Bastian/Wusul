@@ -11,6 +11,7 @@ import db
 
 DATA = Path(__file__).parent / "data"
 VISIT_MIN = 45
+LEAVE_EARLY_MIN = 10  # so he is there before his time, and the lost pay rule counts it too
 LOST_PAY = 60
 LANGUAGE_PENALTY = 15
 MAX_CLINIC_NOS = 4  # after this many clinics say no, a person takes over
@@ -44,10 +45,10 @@ def load_clinics(today=None):
 # Ranking
 
 def visit_window(slot, travel_min):
-    """(leave, back): the time away for a visit, travel both ways included."""
+    """(leave, back): the time away for a visit, travel both ways and ten minutes to spare included."""
     start = datetime.fromisoformat(slot) if isinstance(slot, str) else slot
     travel = timedelta(minutes=travel_min)
-    return start - travel, start + timedelta(minutes=VISIT_MIN) + travel
+    return start - travel - timedelta(minutes=LEAVE_EARLY_MIN), start + timedelta(minutes=VISIT_MIN) + travel
 
 
 def lost_pay(shift_start, shift_end, slot, travel_min):
@@ -253,7 +254,6 @@ def decline_offer(case_id, offer_id):
 
 # After booking
 
-LEAVE_EARLY_MIN = 10
 DOSE_TIMES = {1: ["08:00"], 2: ["08:00", "20:00"], 3: ["08:00", "14:00", "20:00"],
               4: ["07:00", "12:00", "17:00", "22:00"]}
 LANGUAGE_NAMES = {"en": {"en": "English"}, "hi": {"en": "Hindi", "own": "हिंदी"}, "ur": {"en": "Urdu", "own": "اردو"}}
@@ -278,7 +278,7 @@ def _booked(case_id):
         raise ToolError("The clinic has not accepted a booking yet")
     offer = db.get_offer(case["booked_offer_id"])
     leave, back = visit_window(offer["slot"], offer["travel_min"])
-    return case, offer, leave - timedelta(minutes=LEAVE_EARLY_MIN), back
+    return case, offer, leave, back
 
 
 def make_visit_pack(case_id):

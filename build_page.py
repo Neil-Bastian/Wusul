@@ -10,7 +10,7 @@ from pathlib import Path
 root = Path(__file__).parent
 static = root / "static"
 read = lambda path: path.read_text(encoding="utf-8")
-ORDER = ("words", "ui", "scene", "practice", "server", "desks", "staff", "worker", "main")
+ORDER = ("words", "ui", "scene", "practice", "server", "desks", "staff", "worker", "trace", "main")
 
 
 def wrap(name):

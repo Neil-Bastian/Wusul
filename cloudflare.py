@@ -19,7 +19,7 @@ import httpx
 API = os.environ.get("CLOUDFLARE_BASE") or "https://api.cloudflare.com/client/v4"  # CLOUDFLARE_BASE is for tests
 FIRST, SECOND = "@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-120b"  # Gemma also reads photos and costs about a quarter
 LISTENER = "@cf/openai/whisper-large-v3-turbo"
-PATIENCE = 3.5  # seconds before the second model is asked as well
+PATIENCE = 3.5  # seconds before the next one is asked as well
 _asking = ThreadPoolExecutor(max_workers=24)
 LEAST_TOKENS = 1500  # both models may think before they answer, and that counts too
 log = logging.getLogger("wusul")
@@ -146,7 +146,7 @@ class Client:
         chat = to_chat(system, messages)
         photo = any(isinstance(m["content"], list) for m in chat if m["role"] == "user")
         names = {t["name"] for t in tools or ()}
-        models = [first_model()] + ([SECOND] if not photo and first_model() != SECOND else [])
+        models = [first_model(), SECOND if not photo else first_model(), first_model()]  # only the first model reads photos, so a photo that hangs is sent again
         bodies = []
         for model in models:
             body = {"model": model, "messages": chat, "max_tokens": max(max_tokens, LEAST_TOKENS), "temperature": 0}
@@ -163,20 +163,25 @@ class Client:
         return self._first_good(bodies, schema, names)
 
     def _first_good(self, bodies, schema, names):
-        """Most answers take about a second, but now and then one hangs. Then the second model is asked too, and the first good answer wins."""
+        """Most answers take about a second, but now and then one hangs. Then the next one in the list is asked too, and the first good answer wins."""
         ask = lambda body: _asking.submit(lambda: self._read(call("v1/chat/completions", body), schema, names))
-        running, waiting = [ask(bodies[0])], bodies[1:]
+        running, waiting, asked = [ask(bodies[0])], bodies[1:], {}
+        asked[running[0]] = bodies[0]
         while True:
             done, _ = wait(running, timeout=PATIENCE if waiting else None, return_when=FIRST_COMPLETED)
             for one in done:
                 problem = one.exception()
                 if not problem:
-                    return one.result()
+                    answer = one.result()
+                    answer.model = asked[one]["model"]
+                    return answer
                 running.remove(one)
                 if getattr(problem, "code", "") in ("used_up", "bad_key", "no_account") or not (running or waiting):
                     raise problem
             if waiting:
-                running.append(ask(waiting.pop(0)))
+                body = waiting.pop(0)
+                running.append(ask(body))
+                asked[running[-1]] = body
 
     @staticmethod
     def _read(answer, schema, names):

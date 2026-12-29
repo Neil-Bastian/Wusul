@@ -46,7 +46,7 @@ def clinic(cid, **fields):
     ("2026-03-10T19:00", 0),
     ("2026-03-10T06:00", 0),   # back at 07:05
     ("2026-03-10T07:00", 60),  # back after the shift starts
-    ("2026-03-10T17:20", 0),   # leaves exactly at 17:00
+    ("2026-03-10T17:20", 60), ("2026-03-10T17:30", 0),   # leaves exactly at 17:00
     ("2026-03-10T17:10", 60),
 ])
 def test_day_shift(slot, expected):

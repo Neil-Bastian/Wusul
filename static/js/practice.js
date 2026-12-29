@@ -14,7 +14,7 @@ const dayPlus = (date, days) => new Date(date.getTime() + days * 1440 * MINUTE).
 
 function visitWindow(slot, travel) {
   const start = parse(slot).getTime();
-  return [new Date(start - travel * MINUTE), new Date(start + (VISIT + travel) * MINUTE)];
+  return [new Date(start - (travel + LEAVE_EARLY) * MINUTE), new Date(start + (VISIT + travel) * MINUTE)];
 }
 
 function lostPay(from, until, slot, travel) {
@@ -104,7 +104,13 @@ export class PracticeEngine {
     try { localStorage.setItem('wusul.practice', JSON.stringify({ case: this.case, auto: this.auto, nextId: this.nextId })); } catch { /* private window */ }
   }
 
-  log(tool, result) { this.case.activity.push({ id: this.case.activity.length + 1, tool, result, at: stamp(uae()).slice(11) }); }
+  log(tool, result, ranking) {
+    this.case.activity.push({ id: this.case.activity.length + 1, tool, result, at: stamp(uae()).slice(11) });
+    if (tool === 'safety_check') return result.startsWith('danger') ? null : this.step('ai', 'safety', { verdict: result });
+    if (['get_case', 'search_clinics', 'make_offer'].includes(tool)) this.step('ai', 'choose', { tool });
+    this.step('code', 'result', { tool, text: ranking ? '' : result, ranking });
+  }
+  step(by, kind, data = {}) { this.case.trace.push({ id: this.case.trace.length + 1, at: stamp(uae()).slice(11), by, kind, data }); }
   say(from, text) { this.case.messages.push({ id: this.case.messages.length + 1, from, text }); }
 
   state() {
@@ -120,7 +126,7 @@ export class PracticeEngine {
     this.case = {
       ...fields, status: 'open', escalated: false, emergency: false, card: null, card_pending: null, rx_pending: null, rx: null,
       visit_kind: 'general', gp_first: false, no_clinics: false, refusals: [], offers: [], options: [], shown: null, bookedId: null, requests: 0, question: null, stopped: null, visit_pack: null, leave_request: null,
-      med_schedule: null, messages: [], activity: [],
+      med_schedule: null, messages: [], activity: [], trace: [],
     };
     return this.state();
   }
@@ -131,8 +137,10 @@ export class PracticeEngine {
   async message(text) {
     const c = this.case;
     this.say('worker', text);
+    this.step('worker', 'said', { text });
     await pause(900);
     const found = danger(text, this.flags);
+    this.step('code', 'words', { sign: found });
     if (found) {
       this.log('safety_check', 'danger: stopped');
       const self = found === 'self_harm';
@@ -165,6 +173,7 @@ export class PracticeEngine {
   async card() {
     await pause(1500);
     this.case.card_pending = { plan_name: 'Sandline Basic', network: 'SandNet', copay: 15, expiry: '2028-12-31', problem: null };
+    this.step('ai', 'read', { what: 'card', text: 'Sandline Basic, SandNet' });
     return { state: this.state(), sample: true };
   }
 
@@ -204,7 +213,8 @@ export class PracticeEngine {
     this.log('get_case', `${c.card.plan_name}, ${c.refusals.length} refusal${c.refusals.length === 1 ? '' : 's'}`);
     const offers = this.rank().map(o => ({ ...o, id: this.nextId++, status: 'found' }));
     c.gp_first = c.visit_kind === 'specialist';
-    this.log('search_clinics', (c.gp_first ? 'general doctor first. ' : '') + (offers.map(o => `${o.clinic} ${o.slot.slice(11)}`).join('; ') || 'nothing left, sent to a person'));
+    this.log('search_clinics', (c.gp_first ? 'general doctor first. ' : '') + (offers.map(o => `${o.clinic} ${o.slot.slice(11)}`).join('; ') || 'nothing left, sent to a person'),
+      offers.map(o => ({ clinic: o.clinic, time: o.slot.replace('T', ' '), score: +o.cost.score.toFixed(1), pay: o.copay + o.fare, minutes: o.travel_min, lost_pay: o.cost.lost_pay > 0, speaks: o.speaks_language })));
     if (!offers.length) { Object.assign(c, { escalated: true, status: 'escalated', stopped: 'none_left', options: [] }); return; }
     c.offers.push(...offers);
     c.options = offers.map(o => o.id);
@@ -233,6 +243,7 @@ export class PracticeEngine {
     if (c.shown !== id || offer.status !== 'shown') throw new Error('Only the offer on screen can be approved');
     await pause(350);
     offer.status = 'requested';
+    this.step('worker', 'yes', { text: `${offer.clinic} ${offer.slot.replace('T', ' ')}` });
     Object.assign(c, { status: 'requested', requests: c.requests + 1 });
     this.log('request_booking', `request sent: ${offer.clinic} ${offer.slot.replace('T', ' ')}`);
     this.askClinic();
@@ -253,14 +264,17 @@ export class PracticeEngine {
 
   askClinic() {
     const mine = this.case;
-    setTimeout(() => {
+    const answer = () => {
+      if (Date.now() - (this.deskAt || 0) < 3000) return setTimeout(answer, 1000); // someone is at the clinic desk, so they answer
       if (!this.auto || this.case !== mine || mine.status !== 'requested') return;
       const open = mine.offers.find(o => o.status === 'requested');
       this.reply(open.id, mine.requests <= 1 ? 'time_gone' : 'accept');
-    }, 2400);
+    };
+    setTimeout(answer, 2400);
   }
 
   requests() {
+    this.deskAt = Date.now();
     const c = this.case;
     const list = !c ? [] : c.offers.filter(o => o.status === 'requested').map(o => ({
       offer_id: o.id, clinic: o.clinic, area: o.area, slot: o.slot, worker_name: c.name, language: c.language, plan_name: c.card.plan_name, network: c.card.network, copay: o.copay,
@@ -271,6 +285,7 @@ export class PracticeEngine {
   async reply(id, answer) {
     const c = this.case, offer = c?.offers.find(o => o.id === id);
     if (offer?.status !== 'requested') return this.requests();
+    this.step('clinic', 'clinic', { reply: answer, text: `${offer.clinic} ${offer.slot.replace('T', ' ')}` });
     if (answer === 'accept') {
       offer.status = 'accepted';
       Object.assign(c, { status: 'booked', bookedId: id });
@@ -292,8 +307,7 @@ export class PracticeEngine {
 
   pack(offer) {
     const c = this.case;
-    const [leave, back] = visitWindow(offer.slot, offer.travel_min);
-    const out = new Date(leave.getTime() - LEAVE_EARLY * MINUTE);
+    const [out, back] = visitWindow(offer.slot, offer.travel_min);
     const time = offer.slot.slice(11);
     const names = { en: 'English', hi: 'Hindi', ur: 'Urdu' };
     const own = {
@@ -321,6 +335,7 @@ export class PracticeEngine {
         { name: 'Demovit', dose: '1 tablet', times_per_day: 1, instructions: 'in the morning', days: 10 }],
       follow_up_date: dayPlus(uae(), 7), unreadable: false,
     };
+    this.step('ai', 'read', { what: 'rx', text: 'Samplomed 500, Demovit' });
     return { state: this.state(), sample: true };
   }
 
