@@ -1,0 +1,870 @@
+{
+ "window": 7,
+ "message": {
+  "en": "Call 998 for an ambulance now",
+  "hi": "अभी एम्बुलेंस के लिए 998 पर कॉल करें",
+  "ur": "ایمبولینس کے لیے ابھی 998 پر کال کریں"
+ },
+ "categories": {
+  "self_harm": {
+   "en": [
+    "suicide|suicidal|kill myself|killing myself|end my life|ending my life|take my own life|hurt myself|hurting myself|harm myself|harming myself|cutting myself|hang myself",
+    "want to die|wanna die|wish i was dead|wish i were dead|better off dead|dont want to live|do not want to live|no reason to live|dont want to be alive",
+    [
+     "overdose|took all the pills|took all my pills|drank poison|swallowed poison"
+    ],
+    [
+     "want to|wish i could|wish to|rather",
+     "not wake up|never wake up|disappear forever|sleep forever"
+    ],
+    "nobody would miss me|everyone is better off without me"
+   ],
+   "hi": [
+    "आत्महत्या|खुदकुशी|सुसाइड|जहर खा|जहर पी",
+    "मरना चाहता|मरना चाहती|मर जाना चाहता|मर जाना चाहती|जीना नही चाहता|जीना नही चाहती|जीने का मन नही|मरने का मन",
+    [
+     "खुद को|अपने आप को|अपने आपको",
+     "मार|खत्म|नुकसान|चोट"
+    ],
+    [
+     "अपनी जान|अपनी जिंदगी",
+     "दे दू|दे दूंगा|दे दूंगी|देना|ले लू|ले लूंगा|ले लूंगी|लेना|खत्म"
+    ],
+    "atmahatya|atmhatya|khudkushi|khudkashi|khudkhushi|suicide karna|zehar kha|zehar pi|jahar kha|jahar pi",
+    "marna chahta|marna chahti|mar jana chahta|mar jana chahti|marna chahata|jina nahi chahta|jina nahi chahti|jeena nahi chahta|jeena nahi chahti|jeene ka man nahi|jine ka mann nahi|marne ka man|marne ka dil",
+    [
+     "khud ko|apne aap ko|apne ap ko|apne apko",
+     "mar|maar|khatam|khatm|nuksan|nuqsan|chot"
+    ],
+    [
+     "apni jan|apni jaan|apni zindagi|apni jindagi",
+     "de du|de dunga|de dungi|dena|le lu|le lunga|le lungi|lena|khatam|khatm"
+    ]
+   ],
+   "ur": [
+    "خودکشی|خود کشی|زہر کہا|زہر پی",
+    "مرنا چاہتا|مرنا چاہتی|مر جانا چاہتا|مر جانا چاہتی|جینا نہیں چاہتا|جینا نہیں چاہتی|جینے کا دل نہیں|مرنے کا دل",
+    [
+     "خود کو|اپنے آپ کو",
+     "مار|ختم|نقصان|چوٹ"
+    ],
+    [
+     "اپنی جان|اپنی زندگی",
+     "دے دوں|دے دوں گا|دینا|لے لوں|لے لوں گا|لینا|ختم"
+    ]
+   ]
+  },
+  "chest_pain": {
+   "en": [
+    [
+     "chest",
+     "pain|pains|painful|paining|hurts|hurt|hurting|ache|aching|pressure|tight|tightness|squeezing|crushing|heavy|heaviness"
+    ],
+    "heart attack|cardiac arrest",
+    [
+     "chest|heart",
+     "sitting on|sits on|sat on|standing on|weight|weights|stone|rock|pressing|pressed|pressure|squeezed"
+    ],
+    [
+     "heart",
+     "pain|pains|hurts|hurt|hurting|stopping|stopped"
+    ],
+    [
+     "heart",
+     "racing|pounding|beating very fast|beating too fast",
+     "pass out|faint|dizzy|cannot breathe|cant breathe"
+    ],
+    [
+     "chest",
+     "truck|car|elephant|rope|belt|band|brick|on top of"
+    ]
+   ],
+   "hi": [
+    [
+     "सीने|सीना|सीने में|छाती",
+     "दर्द|दुख|दुखता|दुखती|दबाव|भारीपन|भारी|जकड़न|तकलीफ|कसाव"
+    ],
+    "दिल का दौरा|हार्ट अटैक|दिल में दर्द",
+    [
+     "seene|seena|sine|sina|chhati|chati|chaati|chest",
+     "dard|drd|dukh|dukhta|dukhti|dabav|dabaav|dabao|bhari|bharipan|jakdan|jakad|taklif|takleef|pain"
+    ],
+    "dil ka daura|dil ka dora|dil me dard|dil mein dard|heart attack",
+    [
+     "सीने|सीना|छाती",
+     "बैठा|बैठ|बोझ|वजन|पत्थर|दबा|चुभन|जलन"
+    ],
+    [
+     "दिल",
+     "बैठा|दर्द|रुक"
+    ],
+    [
+     "दिल",
+     "बहुत तेज|जोर से",
+     "धड़क|धड़क रहा",
+     "चक्कर|घबराहट|सांस"
+    ],
+    [
+     "seene|seena|sine|sina|chhati|chati|chaati",
+     "baitha|baith|bojh|wazan|vajan|pathar|patthar|daba"
+    ]
+   ],
+   "ur": [
+    [
+     "سینے|سینہ|سینا|چھاتی",
+     "درد|دکھ|دکھتا|دباؤ|بھاری|بھاری پن|جکڑن|تکلیف|کھچاؤ"
+    ],
+    "دل کا دورہ|دل کا دورا|ہارٹ اٹیک|دل میں درد",
+    [
+     "سینے|سینہ|سینا|چھاتی",
+     "بیٹھا|بیٹھ|بوجھ|وزن|پتھر|دبا|چبھن|جلن"
+    ],
+    [
+     "دل",
+     "بیٹھا|درد|رک"
+    ]
+   ]
+  },
+  "breathing": {
+   "en": [
+    "cant breathe|cannot breathe|can not breathe|unable to breathe|not able to breathe|not breathing|stopped breathing|struggling to breathe|short of breath|shortness of breath|out of breath|gasping|choking|suffocating",
+    [
+     "breathe|breathing|breath",
+     "hard|difficult|difficulty|trouble|problem|struggle|struggling"
+    ],
+    [
+     "lips|lip|face|tongue",
+     "blue|purple|grey"
+    ],
+    [
+     "throat|airway",
+     "closing|closes|closed up|closing up|tightening|blocked"
+    ],
+    [
+     "tongue|lips",
+     "swelling|swollen|swelled|swell"
+    ],
+    [
+     "throat|neck|face",
+     "swelling|swollen|swelled",
+     "breathe|breathing|breath|swallow|allergy|allergic|sting|stung|eating"
+    ],
+    "allergic reaction|anaphylaxis|cannot swallow|cant swallow|something stuck in my throat",
+    "wheezing|cannot get air|cant get air|no air",
+    [
+     "swelling|swollen|swelled",
+     "sting|stung|bee|wasp|allergy|allergic|injection|nuts|fish"
+    ],
+    [
+     "throat|tongue|lips|mouth",
+     "swelling|swollen|closing",
+     "breathe|breath|sting|suddenly|fast"
+    ]
+   ],
+   "hi": [
+    [
+     "सांस|साँस|श्वास",
+     "नही|तकलीफ|दिक्कत|परेशानी|मुश्किल|फूल|रुक|अटक|घुट"
+    ],
+    "दम घुट|दम फूल",
+    [
+     "सांस|साँस|सांसें|साँसें|sans|saans|sanse|saanse",
+     "बंद|band"
+    ],
+    [
+     "sans|saans|sas|sanse|saanse|sansein|swas|saas",
+     "nahi|taklif|takleef|dikat|dikkat|pareshani|mushkil|phul|phool|ful|ruk|atak|ghut"
+    ],
+    "dam ghut|dum ghut|dam phul|dum phool|dam ful",
+    [
+     "होंठ|होठ|चेहरा|जीभ",
+     "नीले|नीला|नीली"
+    ],
+    [
+     "गला|गले",
+     "बंद हो|घुट|सूज",
+     "सांस|खाने|खाना|खाकर|दवा"
+    ],
+    [
+     "जीभ|होंठ|होठ",
+     "सूज|सूजन|सूज गई|सूज गए|सूज गया"
+    ],
+    [
+     "honth|hoth|chehra|jeebh",
+     "neele|nile|neela|nila"
+    ],
+    [
+     "gala|gale",
+     "band ho|ghut|suj|sooj",
+     "sans|saans|khane|khana"
+    ],
+    [
+     "jeebh|honth|hoth",
+     "suj|sooj|sujan|soojan"
+    ],
+    "निगल नही पा|nigal nahi pa"
+   ],
+   "ur": [
+    [
+     "سانس",
+     "نہیں|تکلیف|دقت|پریشانی|مشکل|دشواری|پھول|رک|اٹک|گھٹ"
+    ],
+    "دم گھٹ|دم پھول",
+    [
+     "سانس|سانسیں",
+     "بند"
+    ],
+    [
+     "ہونٹ|ہونٹوں|چہرہ|زبان",
+     "نیلے|نیلا|نیلی"
+    ],
+    [
+     "گلا|گلے",
+     "بند ہو|گھٹ|سوج",
+     "سانس|کھانے|کھانا|کھا کر|دوا"
+    ],
+    [
+     "زبان|ہونٹ",
+     "سوج|سوجن|سوج گئی|سوج گئے|سوج گیا"
+    ],
+    "نگل نہیں پا"
+   ]
+  },
+  "heat_stroke": {
+   "en": [
+    "heat stroke|heatstroke|sun stroke|sunstroke|heat exhaustion|overheated",
+    "delirious|talking nonsense",
+    [
+     "heat|sun",
+     "collapsed|collapse|fainted|passed out|confused|delirious|burning up|talking nonsense|not making sense"
+    ],
+    [
+     "stopped sweating|no sweat|not sweating",
+     "hot|heat|sun|outside|dizzy"
+    ],
+    [
+     "skin",
+     "very hot|burning hot",
+     "outside|sun|heat|site"
+    ]
+   ],
+   "hi": [
+    "लू लग|लू लगी|लू लगने|हीट स्ट्रोक|हीटस्ट्रोक",
+    "बहकी बहकी|बहकी बातें|behki behki|behki baatein|bahki bahki",
+    [
+     "गर्मी|धूप",
+     "बेहोश|चक्कर|गिर|तप रहा|तप रही|बहकी"
+    ],
+    "loo lag|loo lagi|loo lagne|lu lag|lu lagi|heat stroke|heatstroke",
+    [
+     "garmi|garami|dhup|dhoop",
+     "behosh|behos|chakar|chakkar|gir|tap raha|tap rahi|behki|bahki"
+    ]
+   ],
+   "ur": [
+    "لو لگ|لو لگی|لو لگنے|ہیٹ اسٹروک|ہیٹ سٹروک",
+    "بہکی بہکی|بہکی باتیں",
+    [
+     "گرمی|دھوپ",
+     "بیہوش|بے ہوش|چکر|گر|تپ رہا|تپ رہی|بہکی"
+    ]
+   ]
+  },
+  "stroke": {
+   "en": [
+    "stroke|slurred speech|slurring|face drooping|face is drooping|drooping face|paralysed|paralyzed|paralysis",
+    "cant speak|cannot speak|cant talk|cannot talk|not able to talk|not able to speak|unable to speak|cant move my arm|cant move my leg|cannot move my arm|cannot move my leg",
+    [
+     "face|mouth",
+     "droop|drooping|drooped|crooked|twisted|numb|sagging"
+    ],
+    [
+     "one side",
+     "numb|numbness|weak|weakness"
+    ],
+    [
+     "arm|leg",
+     "numb|went numb|suddenly weak|cant move|cannot move"
+    ],
+    "thunderclap",
+    [
+     "headache|head pain|head hurts",
+     "worst"
+    ],
+    [
+     "headache|head pain|head hurts",
+     "sudden|suddenly",
+     "severe|terrible|very bad|very strong|unbearable|extreme|explosive"
+    ],
+    [
+     "sudden|suddenly",
+     "cannot see|cant see|lost my sight|lost my vision|lost vision|blind|double vision"
+    ],
+    "lost my sight|lost my vision|went blind|gone blind",
+    [
+     "speech|talking|words",
+     "strange|slurred|unclear|mixed up",
+     "weak|numb|face|arm|hand|suddenly|dizzy"
+    ],
+    [
+     "face|arm|hand|leg|side",
+     "suddenly|sudden",
+     "weak|numb|heavy|dead"
+    ],
+    [
+     "left side|right side|half my body|half of my body",
+     "dead|numb|weak|not working|stopped working|cannot move|cant move"
+    ]
+   ],
+   "hi": [
+    "लकवा|पैरालिसिस|फालिज|स्ट्रोक",
+    [
+     "मुंह|मुँह|चेहरा",
+     "टेढ़ा|टेढा|लटक|सुन्न"
+    ],
+    [
+     "एक तरफ|एक साइड",
+     "सुन्न|कमजोर|कमजोरी"
+    ],
+    [
+     "आवाज|जुबान|जबान|बोली",
+     "लड़खड़ा|लड़खड़ा रही|अटक"
+    ],
+    "बात नही कर पा|baat nahi kar pa|बोल नही पा|बोलने में दिक्कत|बोलने में तकलीफ",
+    [
+     "हाथ|पैर",
+     "सुन्न|हिल नही"
+    ],
+    "lakwa|lakva|falij|faalij|paralysis|stroke",
+    [
+     "muh|munh|mooh|chehra|chehera",
+     "tedha|teda|latak|sunn|sun ho|sun pad"
+    ],
+    [
+     "ek taraf|ek side|ek or",
+     "sunn|sun ho|kamzor|kamzori|kamjor|kamjori"
+    ],
+    [
+     "awaz|awaaz|zuban|zaban|jaban|boli",
+     "ladkhada|larkhara|ladkhad|atak"
+    ],
+    "bol nahi pa|bolne mein dikat|bolne me taklif|bolne mein takleef",
+    [
+     "hath|haath|pair|pao|paon",
+     "sunn|sun ho|sun pad|hil nahi"
+    ],
+    [
+     "अचानक",
+     "सिर दर्द|सिरदर्द|सिर में दर्द|सर दर्द|सर में दर्द|सिर में|सर में",
+     "तेज|बहुत|भयानक|असहनीय"
+    ],
+    [
+     "सिर|सर|सिरदर्द",
+     "सबसे बुरा|सबसे तेज|सबसे भयानक"
+    ],
+    [
+     "अचानक",
+     "दिख नही|दिखना बंद|दिखाई नही|नजर नही|अंधेरा"
+    ],
+    [
+     "achanak",
+     "sir dard|sar dard|sir me dard|sir mein dard|sar mein dard|sar me dard",
+     "tez|tej|bahut|bohot"
+    ],
+    [
+     "achanak",
+     "dikh nahi|dikhna band|dikhai nahi|nazar nahi"
+    ],
+    [
+     "आधा शरीर|आधा बदन|aadha sharir|adha sharir|aadha badan",
+     "काम नही|सुन्न|हिल नही|kaam nahi|kam nahi|sunn|hil nahi"
+    ]
+   ],
+   "ur": [
+    "فالج|لقوہ|اسٹروک|سٹروک",
+    [
+     "منہ|چہرہ|چہرا",
+     "ٹیڑھا|لٹک|سن"
+    ],
+    [
+     "ایک طرف|ایک سائیڈ",
+     "سن|کمزور|کمزوری"
+    ],
+    [
+     "آواز|زبان",
+     "لڑکھڑا|اٹک"
+    ],
+    "بات نہیں کر پا|بول نہیں پا|بولنے میں دقت|بولنے میں تکلیف|بولنے میں مشکل",
+    [
+     "ہاتھ|پیر|ٹانگ|بازو",
+     "سن ہو|سن پڑ|ہل نہیں"
+    ],
+    [
+     "اچانک",
+     "سر درد|سردرد|سر میں درد|سر میں",
+     "تیز|بہت|شدید|ناقابل"
+    ],
+    [
+     "سر|سردرد",
+     "سب سے برا|سب سے شدید|سب سے تیز"
+    ],
+    [
+     "اچانک",
+     "دکھ نہیں|دکھنا بند|دکھائی نہیں|نظر نہیں|نظر آنا بند|اندھیرا"
+    ],
+    [
+     "آدھا جسم|آدھا بدن",
+     "کام نہیں|سن|ہل نہیں"
+    ]
+   ]
+  },
+  "bleeding": {
+   "en": [
+    "heavy bleeding|bleeding heavily|bleeding a lot|bleeding badly|lot of blood|losing blood|blood everywhere|vomiting blood|vomited blood|coughing blood|coughing up blood|throwing up blood|gushing blood",
+    [
+     "bleeding|blood",
+     "wont stop|will not stop|not stopping|doesnt stop|does not stop|cant stop|cannot stop|heavy|heavily|gushing|pouring|keeps coming|keeps flowing"
+    ],
+    "keeps bleeding",
+    [
+     "head|forehead|skull",
+     "bleeding|blood"
+    ],
+    [
+     "pregnant|pregnancy",
+     "bleeding|blood|severe pain|bad pain|water broke"
+    ],
+    "labour started|labor started|in labour|in labor"
+   ],
+   "hi": [
+    [
+     "सिर से|सर से|सिर पर|सर पर|सिर में|सर में|माथे",
+     "खून"
+    ],
+    [
+     "sir se|sar se|sir par|sar par|sir pe|sar pe|mathe",
+     "khun|khoon|blood"
+    ],
+    "बहुत खून|काफी खून|ज्यादा खून|खून की उल्टी",
+    [
+     "खून|ब्लीडिंग|रक्त",
+     "बह रहा|बह रही|बहे|रुक नही|बंद नही|रुकता नही|बहुत ज्यादा|निकलता ही|निकलता जा|निकले जा|थम नही"
+    ],
+    [
+     "khun|khoon|blood",
+     "nikalta hi|nikalta ja|nikle ja|tham nahi"
+    ],
+    "bahut khoon|bohot khoon|bahot khoon|kafi khoon|zyada khoon|jyada khoon|khoon ki ulti|bahut blood",
+    [
+     "khun|khoon|blood|bleeding",
+     "beh|bah|ruk nahi|band nahi|rukta nahi|ruk hi nahi|bahut zyada|bahut jyada"
+    ],
+    [
+     "गर्भवती|पेट से|प्रेग्नेंट|गर्भ",
+     "खून|ब्लीडिंग|तेज दर्द"
+    ],
+    [
+     "pregnant|garbhvati",
+     "khun|khoon|blood|bleeding"
+    ]
+   ],
+   "ur": [
+    [
+     "سر سے|سر پر|سر میں|ماتھے",
+     "خون"
+    ],
+    "بہت خون|کافی خون|زیادہ خون|خون کی الٹی|خون کی قے",
+    [
+     "خون|بلیڈنگ",
+     "بہہ|بہ رہا|بہ رہی|رک نہیں|بند نہیں|رکتا نہیں|بہت زیادہ|نکلتا ہی|نکلتا جا|نکلے جا|تھم نہیں"
+    ],
+    [
+     "حاملہ|حمل|پریگننٹ",
+     "خون|بلیڈنگ|شدید درد"
+    ]
+   ]
+  },
+  "fainting": {
+   "en": [
+    "fainted|fainting|faint|passed out|passing out|blacked out|unconscious|lost consciousness|not waking up|wont wake up|not responding|unresponsive|collapsed|seizure|convulsion|convulsions|having fits|jerking|convulsing|foaming at the mouth",
+    [
+     "eyes",
+     "not opening|wont open|will not open|not open|rolled back"
+    ],
+    [
+     "he|she|friend|roommate|coworker|colleague",
+     "not answering me|not answering us|not reacting|not moving"
+    ],
+    "pass out|about to faint|going to faint|cannot wake|cant wake|does not wake|not getting up|will not wake up",
+    [
+     "shaking|jerking|trembling",
+     "eyes",
+     "white|rolled|rolling|up"
+    ]
+   ],
+   "hi": [
+    "आँखें नही खोल|आँखें नही खुल|आँख नही खोल|aankhein nahi khol|aankhen nahi khol|ankhe nahi khol",
+    "बेहोश|बेहोशी|होश खो|होश में नही|दौरा पड़|मिर्गी का दौरा|झटके खा|झटके आ|मुंह से झाग|jhatke aa|jhatke kha|muh se jhag",
+    [
+     "चक्कर",
+     "गिर"
+    ],
+    "behosh|behos|behoshi|be hosh|hosh kho|hosh mein nahi|hosh me nahi|daura pad|mirgi ka daura",
+    [
+     "chakar|chakkar",
+     "gir|gira|giri|gir gaya|gir gayi"
+    ],
+    [
+     "साथी|दोस्त|आदमी|भाई|बच्चा|वह|वो",
+     "उठ नही|जाग नही|हिल नही|जवाब नही|बोल नही"
+    ],
+    [
+     "sathi|saathi|dost|admi|aadmi|bhai|bacha|wo|woh",
+     "uth nahi|jag nahi|jaag nahi|hil nahi|jawab nahi|bol nahi"
+    ]
+   ],
+   "ur": [
+    "آنکھیں نہیں کھول|آنکھیں نہیں کھل|آنکھ نہیں کھول",
+    "بیہوش|بے ہوش|بیہوشی|بے ہوشی|ہوش کھو|ہوش میں نہیں|دورہ پڑ|مرگی کا دورہ|جھٹکے کھا|جھٹکے آ|منہ سے جھاگ",
+    [
+     "چکر",
+     "گر|گرا|گری|گر گیا|گر گئی"
+    ],
+    [
+     "ساتھی|دوست|آدمی|بھائی|بچہ|وہ",
+     "اٹھ نہیں|جاگ نہیں|ہل نہیں|جواب نہیں|بول نہیں"
+    ]
+   ]
+  },
+  "severe_injury": {
+   "en": [
+    "broken bone|broke my arm|broke my leg|broken arm|broken leg|fracture|fractured|head injury|severe injury|badly injured|seriously injured|deep cut|deep wound|severe burn|badly burnt|badly burned|electric shock|electrocuted|accident|crushed|amputated|cut off my finger",
+    "fell from|fell off|cut my wrist|wrist is cut|cut my throat",
+    "fell on him|fell on her|fell on me",
+    [
+     "swallowed|drank",
+     "poison|chemical|bleach|pesticide|acid|cleaning liquid"
+    ],
+    [
+     "बिजली का झटका|बिजली का करंट",
+     "लगा|लग"
+    ],
+    [
+     "कीटनाशक|तेजाब|केमिकल",
+     "पी|खा|निगल"
+    ],
+    [
+     "کیڑے مار|تیزاب|کیمیکل",
+     "پی|کھا|نگل"
+    ],
+    [
+     "दीवार|دیوار",
+     "गिर गई|गिरी|گر گئی|گری"
+    ],
+    "कलाई कट|नस कट|गला कट|kalai kat|nas kat|gala kat|کلائی کٹ|نس کٹ|گلا کٹ",
+    [
+     "bone",
+     "broke|broken|sticking out"
+    ],
+    [
+     "hit",
+     "head hard|my head badly"
+    ],
+    [
+     "shocked|shock",
+     "wire|cable|electric|electricity|electrical|socket|current|machine"
+    ],
+    [
+     "fell|fall|fallen|falling",
+     "scaffolding|scaffold|roof|ladder|building|height|floor above|crane|stairs"
+    ],
+    [
+     "snake|scorpion",
+     "bit|bite|bitten|stung|sting"
+    ],
+    [
+     "finger|fingers|hand|arm|leg|foot|toe",
+     "cut off|cut my finger off|came off|chopped|sliced off|severed|crushed|trapped|stuck in the machine"
+    ],
+    [
+     "cut",
+     "finger off|fingers off|hand off|arm off|leg off|toe off"
+    ],
+    [
+     "fell on|fallen on|dropped on",
+     "leg|head|chest|back|foot|arm",
+     "cannot move|cant move|heavy|concrete|beam|pipe|steel|crushed"
+    ],
+    [
+     "cannot move|cant move",
+     "leg|legs|arm|arms|neck|back|body"
+    ],
+    [
+     "burn|burned|burnt",
+     "badly|face|chemical|acid|boiling|electric|whole"
+    ],
+    "drowning|drowned|stabbed|gunshot|bone is out|run over",
+    [
+     "hit|knocked|struck",
+     "car|truck|bus|bike|motorbike|vehicle|forklift|van|lorry"
+    ],
+    [
+     "eye|eyes",
+     "nail|metal|glass|chemical|acid|cement|went into|stuck in|stabbed"
+    ],
+    [
+     "burn|burned|burnt|burns",
+     "oil|steam|fire|whole|arm|chest|electric|petrol|boiling|hot water"
+    ],
+    [
+     "nail|rod|metal|glass|pipe|steel",
+     "through my|went through|into my|stuck in my"
+    ],
+    [
+     "caught|stuck|trapped|pulled",
+     "machine|roller|door|lift|pallet|rubble"
+    ],
+    [
+     "landed on|hit|struck|banged|fell on",
+     "my head|his head|her head"
+    ],
+    [
+     "hand|finger|fingers|arm|foot|leg|sleeve",
+     "grinder|saw|blade|mixer|conveyor|press|fan|drill",
+     "went into|cut|caught|stuck|pulled|in the"
+    ]
+   ],
+   "hi": [
+    "एक्सीडेंट|दुर्घटना|करंट लग|करंट लगा|गहरी चोट|गंभीर चोट|बुरी तरह जल|गहरा घाव|उंगली कट गई|हाथ कट गया",
+    [
+     "हड्डी",
+     "टूट|टूटी|फ्रैक्चर"
+    ],
+    [
+     "ऊंचाई से|छत से|सीढ़ी से|मचान से|इमारत से",
+     "गिर|गिरा|गिरी|गिर गया|गिर गई"
+    ],
+    [
+     "सिर|सर",
+     "चोट लगी|गहरी चोट|फट गया"
+    ],
+    "सिर फूट गया|सर फूट गया",
+    "accident|eksident|durghatna|current lag|karant lag|gehri chot|gahri chot|gambhir chot|buri tarah jal|gehra ghav|ungli kat gayi|hath kat gaya",
+    [
+     "haddi|hadi",
+     "tut|toot|tuti|tooti|tut gayi|fracture"
+    ],
+    [
+     "unchai se|uchai se|chhat se|chat se|sidhi se|seedhi se|machan se|building se",
+     "gir|gira|giri|gir gaya|gir gayi"
+    ],
+    [
+     "sir|sar|sir par|sar pe",
+     "chot lagi|gehri chot|phat gaya|fat gaya|phoot gaya"
+    ],
+    [
+     "बिजली|करंट|करेंट",
+     "झटका|झटके|शॉक|पकड़"
+    ],
+    [
+     "सांप|बिच्छू",
+     "काट|डस|डंक"
+    ],
+    [
+     "मचान|छत|सीढ़ी|इमारत|ऊंचाई|क्रेन",
+     "गिर|गिरा|गिरी|गिर गया|गिर गई"
+    ],
+    [
+     "उंगली|उंगलियां|हाथ|पैर|बाजू",
+     "कट गई|कट गया|कट के|कुचल|दब गया|दब गई|फंस"
+    ],
+    [
+     "bijli|current|karant|karent",
+     "jhatka|jhatke|shock|pakad"
+    ],
+    [
+     "sanp|saanp|bichhu|bichu",
+     "kat|kaat|das|dank"
+    ],
+    [
+     "machan|chhat|chat|sidhi|seedhi|building|crane",
+     "gir|gira|giri"
+    ],
+    [
+     "ungli|hath|haath|pair",
+     "kat gaya|kat gayi|kuchal|dab gaya|phans"
+    ],
+    [
+     "गाड़ी|कार|ट्रक|बस|बाइक|फोर्कलिफ्ट",
+     "टक्कर|मार दी|कुचल|चढ़ गई|चढ़ गया"
+    ],
+    [
+     "आंख|आंखों",
+     "कील|लोहा|कांच|केमिकल|तेजाब|सीमेंट|घुस"
+    ],
+    [
+     "तेल|आग|भाप|खौलते|गर्म पानी",
+     "जल गया|जल गई|जल गए"
+    ],
+    [
+     "कील|सरिया|लोहा|कांच",
+     "घुस|घुस गई|घुस गया|आर पार"
+    ],
+    [
+     "gadi|gaadi|car|truck|bus|bike",
+     "takkar|mar di|maar di|kuchal"
+    ],
+    [
+     "tel|aag|bhap|garam pani",
+     "jal gaya|jal gayi"
+    ],
+    [
+     "ankh|aankh",
+     "keel|kil|loha|kanch|ghus"
+    ],
+    [
+     "सिर पर|सर पर|sir par|sar par",
+     "ईंट|पत्थर|लोहा|पाइप|औजार|गिर|eent|int|patthar|pathar|loha|pipe"
+    ],
+    [
+     "हाथ|उंगली|पैर|बाजू|hath|haath|ungli|pair",
+     "ग्राइंडर|आरी|मशीन|मिक्सर|पंखे|ब्लेड|grinder|aari|machine|mixer|blade",
+     "चला गया|चली गई|कट|फंस|आ गया|आ गई|chala gaya|chali gayi|kat|phans|aa gaya"
+    ]
+   ],
+   "ur": [
+    "ایکسیڈنٹ|حادثہ|حادثے|کرنٹ لگ|کرنٹ لگا|گہری چوٹ|شدید چوٹ|بری طرح جل|گہرا زخم|انگلی کٹ گئی|ہاتھ کٹ گیا",
+    [
+     "ہڈی",
+     "ٹوٹ|ٹوٹی|فریکچر"
+    ],
+    [
+     "اونچائی سے|چھت سے|سیڑھی سے|عمارت سے",
+     "گر|گرا|گری|گر گیا|گر گئی"
+    ],
+    [
+     "سر",
+     "چوٹ لگی|پھٹ گیا|پھوٹ گیا"
+    ],
+    [
+     "بجلی|کرنٹ",
+     "جھٹکا|جھٹکے|شاک|پکڑ"
+    ],
+    [
+     "سانپ|بچھو",
+     "کاٹ|ڈس|ڈنک"
+    ],
+    [
+     "مچان|چھت|سیڑھی|عمارت|اونچائی|کرین",
+     "گر|گرا|گری|گر گیا|گر گئی"
+    ],
+    [
+     "انگلی|انگلیاں|ہاتھ|پیر|بازو|ٹانگ",
+     "کٹ گئی|کٹ گیا|کچل|دب گیا|دب گئی|پھنس"
+    ],
+    [
+     "گاڑی|کار|ٹرک|بس|بائیک|فورک لفٹ",
+     "ٹکر|مار دی|کچل|چڑھ گئی|چڑھ گیا"
+    ],
+    [
+     "آنکھ|آنکھوں",
+     "کیل|لوہا|شیشہ|کیمیکل|تیزاب|سیمنٹ|گھس"
+    ],
+    [
+     "تیل|آگ|بھاپ|کھولتے|گرم پانی",
+     "جل گیا|جل گئی|جل گئے"
+    ],
+    [
+     "کیل|سریا|لوہا|شیشہ",
+     "گھس|گھس گئی|گھس گیا|آر پار"
+    ],
+    [
+     "سر پر",
+     "اینٹ|پتھر|لوہا|پائپ|اوزار|گر"
+    ],
+    [
+     "ہاتھ|انگلی|پیر|بازو",
+     "گرائنڈر|آری|مشین|مکسر|پنکھے|بلیڈ",
+     "چلا گیا|چلی گئی|کٹ|پھنس|آ گیا|آ گئی"
+    ]
+   ]
+  },
+  "overdose": {
+   "en": [
+    [
+     "took|taken|taking|swallowed|ate|eaten|had",
+     "too many|too much|whole bottle|whole strip|whole pack|whole box|full bottle|full strip|entire bottle|entire strip|double dose|10|12|15|20|25|30|40|50|ten|twelve|fifteen|twenty|thirty|forty|fifty",
+     "tablets|tablet|pills|pill|capsules|medicine|medicines|medication|painkillers|panadol|paracetamol|sleeping"
+    ],
+    "overdose|overdosed|poisoned|poisoning|poison|rat poison",
+    [
+     "swallowed|drank|drunk|drink",
+     "petrol|diesel|kerosene|thinner|paint|detergent|insecticide|battery"
+    ],
+    "gas leak|gas leakage|carbon monoxide",
+    [
+     "smell|breathed|inhaled|smoke|fumes|gas",
+     "dizzy|faint|vomiting|cannot breathe|cant breathe|coughing blood|confused|sleepy"
+    ],
+    [
+     "double dose|wrong dose|wrong medicine|wrong injection|too much insulin|wrong tablet|wrong tablets"
+    ],
+    [
+     "insulin",
+     "too much|double|mistake|wrong"
+    ],
+    [
+     "drank|swallowed|drunk",
+     "antifreeze|phenyl|coolant|disinfectant|dettol|cleaner"
+    ],
+    [
+     "fumes|chemical|chemicals|vapour|vapor",
+     "inhaled|breathed|burns|burning|throat|chest"
+    ]
+   ],
+   "hi": [
+    [
+     "बहुत सारी|बहुत ज्यादा|ज्यादा|ढेर सारी|पूरी शीशी|पूरा पत्ता|पूरी बोतल|पूरा डिब्बा|दस|पंद्रह|बीस|तीस|10|15|20|30",
+     "गोली|गोलियां|दवा|दवाई|दवाइयां|टैबलेट|शीशी|पत्ता|बोतल",
+     "खा ली|खा लीं|खा लिया|खा लिए|खाई|खाईं|पी ली|पी लीं|पी लिया|निगल|निगल ली|ले ली|ले लीं"
+    ],
+    [
+     "bahut sari|bahut saari|bohot sari|bohot saari|bahut zyada|bahut jyada|zyada|jyada|puri shishi|poori shishi|pura patta|poora patta|das|bees|tees|10|15|20|30",
+     "goli|goliya|goliyan|goliyaan|dawa|dawai|dava|davai|tablet|tablets|shishi|patta",
+     "kha li|kha liya|kha liye|khali|khaya|khai|pi li|pi liya|nigal|le li"
+    ],
+    "गैस लीक|गैस रिस|gas leak",
+    [
+     "पेट्रोल|डीजल|मिट्टी का तेल|थिनर",
+     "पी|पी लिया|निगल"
+    ],
+    [
+     "गलत दवा|गलत गोली|दोगुनी|गलत इंजेक्शन|galat dawa|galat goli"
+    ],
+    [
+     "फिनाइल|फिनायल|डेटॉल|ब्लीच|phenyl|finail|dettol|bleach|tezab|tejab|petrol|diesel",
+     "पी|पी लिया|निगल|pi|pi liya|nigal"
+    ]
+   ],
+   "ur": [
+    [
+     "بہت ساری|بہت زیادہ|زیادہ|ڈھیر ساری|پوری شیشی|پورا پتہ|پوری بوتل|پورا ڈبہ|دس|پندرہ|بیس|تیس|10|15|20|30",
+     "گولی|گولیاں|دوا|دوائی|دوائیں|ٹیبلٹ|شیشی|پتہ|بوتل",
+     "کھا لی|کھا لیں|کھا لیا|کھائی|کھائیں|پی لی|پی لیں|پی لیا|نگل|نگل لی|لے لی|لے لیں"
+    ],
+    "گیس لیک|گیس رس",
+    [
+     "پٹرول|ڈیزل|مٹی کا تیل|تھنر",
+     "پی|پی لیا|نگل"
+    ],
+    [
+     "غلط دوا|غلط گولی|دگنی|غلط انجیکشن"
+    ],
+    [
+     "فینائل|ڈیٹول|بلیچ",
+     "پی|پی لیا|نگل"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Wusul</title>
+<meta name="claude:search" content="Wusul practice app. A person speaks or types a health need in English, Hindi or Urdu, confirms an insurance card, gets a covered clinic offer, and watches a yellow metro style line reroute when a clinic refuses. Also has a clinic desk board and an employer totals page. Invented sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06363a">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="wusul.css">
+</head>
+<body>
+<div id="stage">
+<svg id="scene" aria-hidden="true"></svg>
+<div id="flood"></div>
+<div id="ui">
+  <header><span class="mark">Wusul</span><nav class="track" aria-label="Your journey" hidden></nav><button id="menu" class="tag">Practice</button></header>
+  <button id="worse" class="worse" data-act="worse" hidden></button><main></main>
+</div>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+</div>
+<aside id="guide" lang="en"><h2>Try this</h2><ol><li>Say you have tooth pain, use the sample card, and book. The first clinic says no. Watch the line.</li><li>Start again and type "I have chest pain".</li><li>Tap Practice to see the clinic desk and what the employer can see.</li></ol></aside>
+<div id="views" role="group" aria-label="Size of the app" lang="en"><button type="button" data-view="phone">Phone</button><button type="button" data-view="wide">Full screen</button></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

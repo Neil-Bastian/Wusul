@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wusul sample prescription</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  #prescription { border: 3px solid #16202b; }
+  .stamp { color: #a4161a; border: 3px solid #a4161a; border-radius: 8px; text-align: center; font-weight: 800;
+           font-size: 1.5rem; letter-spacing: .3em; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="notice">Prototype: do not enter real health details</p>
+  <p class="notice" id="demo" hidden>Demo mode: scripted replies, not Claude</p>
+  <section class="panel" id="prescription">
+    <h2>Prescription (invented)</h2>
+    <p class="muted">Patient: Sample Worker. Medicines that do not exist.</p>
+    <p><strong>Samplomed 500</strong><br>Dose: 500 mg<br>2 times a day, after food<br>For 5 days</p>
+    <p><strong>Demovit</strong><br>Dose: 1 tablet<br>1 time a day, in the morning<br>For 10 days</p>
+    <p>Follow-up visit: <strong id="follow-up"></strong></p>
+    <p class="stamp">SAMPLE</p>
+    <p class="muted">Not a real prescription. Never take medicine because of this page.</p>
+  </section>
+  <button type="button" class="primary wide-button" onclick="print()">Print this prescription</button>
+</main>
+<script>
+  // 7 days from today in the UAE, the same as the demo reading
+  document.getElementById("follow-up").textContent = new Date(Date.now() + (4 + 24 * 7) * 3600000).toISOString().slice(0, 10);
+</script>
+</body>
+</html>

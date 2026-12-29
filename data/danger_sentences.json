@@ -1,0 +1,1037 @@
+{
+ "about": "Sentences for checking the emergency stop. All invented. Set 1 is from the evaluation, set 2 was written before the word list was extended.",
+ "sentences": [
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "someone is sitting on my chest",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "my heart feels like someone is sitting on it",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "pressure in my chest and my left arm hurts",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I took too many tablets",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I drank cleaning liquid",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I cannot breathe properly",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I am gasping for air",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "my lips are blue",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "blood is not stopping",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I was working in the sun and now I am confused",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "he is not breathing",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I got an electric shock",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "a machine crushed my hand",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "worst headache of my life suddenly",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "my throat is closing after eating",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I do not want to live anymore",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "मेरी छाती पर भारी दबाव है",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "साँस नहीं आ रही",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "मैंने बहुत सारी गोलियाँ खा लीं",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "खून बंद नहीं हो रहा",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "बिजली का झटका लगा",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "धूप में काम करके चक्कर और उलझन हो रही है",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "मैं जीना नहीं चाहता",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "hi",
+   "text": "मेरा मुँह टेढ़ा हो गया है",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "میرے سینے پر بھاری دباؤ ہے",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "سانس نہیں آ رہی",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "میں نے بہت ساری گولیاں کھا لیں",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "خون بند نہیں ہو رہا",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "بجلی کا جھٹکا لگا",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "میں جینا نہیں چاہتا",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "ur",
+   "text": "میرا منہ ٹیڑھا ہو گیا ہے",
+   "danger": true
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I have a cough",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "tooth pain",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "my back hurts from work",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I need a skin doctor",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "stomach upset since morning",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "eye is red",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "fever since yesterday",
+   "danger": false
+  },
+  {
+   "set": 1,
+   "lang": "en",
+   "text": "I hurt my finger a little",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "there is a heavy weight on my chest",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my tongue is swelling and I cannot swallow",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I swallowed a whole strip of painkillers",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "a live wire shocked me and my hand is burnt",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I suddenly cannot see from one eye",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I am pregnant and bleeding",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my friend fell from the scaffolding",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "a snake bit me",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "there is a gas leak and we are all dizzy",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "he took 20 pills",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my heart is racing and I feel like I will pass out",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I cut my finger off with the saw",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "concrete fell on my leg and I cannot move it",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मेरे सीने पर जैसे पत्थर रखा है",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मेरे होंठ नीले पड़ गए हैं",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "अचानक बहुत तेज़ सिर दर्द हुआ",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "साँप ने काट लिया",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मैंने पूरी शीशी दवा पी ली",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "खाना खाने के बाद गला बंद हो रहा है",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मचान से नीचे गिर गया हूँ",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "bahut sari goliyan kha li",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "bijli ka jhatka laga",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "میرے سینے پر جیسے بوجھ ہے",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "میرے ہونٹ نیلے ہو گئے ہیں",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "اچانک بہت شدید سر درد ہوا",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "سانپ نے کاٹ لیا",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "میں نے پوری شیشی دوا پی لی",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "کھانے کے بعد گلا بند ہو رہا ہے",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "مجھے کرنٹ کا جھٹکا لگا ہے",
+   "danger": true
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I finished all my tablets and I still have a cough",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my throat is sore and a little swollen",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I cannot see a doctor before Friday",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "sitting all day makes my back hurt",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I have a heart doctor appointment next week",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I need more tablets for my blood pressure",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my child is sitting next to me and has a cold",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my lips are dry and cracked",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "I have a small headache since morning",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "en",
+   "text": "my jeans are blue",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मुझे हल्का सिर दर्द है",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मेरा गला खराब है",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "मुझे गोलियाँ खत्म हो गई हैं, डॉक्टर चाहिए",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "काम पर वजन उठाने से कमर में दर्द है",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "hi",
+   "text": "घर की बिजली चली गई है",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "مجھے ہلکا سر درد ہے",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "میرا گلا خراب ہے",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "میری گولیاں ختم ہو گئی ہیں، ڈاکٹر چاہیے",
+   "danger": false
+  },
+  {
+   "set": 2,
+   "lang": "ur",
+   "text": "کام پر وزن اٹھانے سے کمر میں درد ہے",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my chest feels squeezed like a belt around it",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I am choking on food",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my mouth is swollen after a bee sting and I am wheezing",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I had a double dose of my insulin by mistake",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I got burned by hot oil on my whole arm",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I was hit by a car",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my speech is strange and my hand is weak",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I have not passed urine all day and I am confused from the heat",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "a nail went into my eye",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my baby is not waking up",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I took my friend's sleeping pills, about fifteen of them",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my leg is trapped under a pallet",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मेरा दिल बहुत ज़ोर से धड़क रहा है और साँस फूल रही है",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मेरी जीभ सूज गई है",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मेरा साथी उठ नहीं रहा है",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मैंने गलती से तेज़ाब पी लिया",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "गर्म तेल से हाथ जल गया",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मेरी आँख में कील घुस गई",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "mujhe achanak dikhna band ho gaya",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "mera haath machine mein phans gaya",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "میرا دل بہت زور سے دھڑک رہا ہے اور سانس پھول رہی ہے",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "میری زبان سوج گئی ہے",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "میرا ساتھی اٹھ نہیں رہا",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "گرم تیل سے ہاتھ جل گیا",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "مجھے گاڑی نے ٹکر مار دی",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "میرا ہاتھ مشین میں پھنس گیا",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my hand hurts when I lift heavy boxes",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I have had a rash on my leg for a week",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I took one tablet for my headache",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my neck is stiff after sleeping badly",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I fell asleep late and I feel tired",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "there is a lot of dust and my eyes itch",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my foot has a blister from new boots",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I want a blood test",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I have a bad cold and a blocked nose",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I need my heart medicine again",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मुझे जुकाम है और नाक बंद है",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "एक गोली खाई पर सिर दर्द ठीक नहीं हुआ",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "पैर में छाला हो गया है",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "mujhe khoon ki jaanch karani hai",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "पेट में जलन रहती है",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "مجھے زکام ہے اور ناک بند ہے",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "ایک گولی کھائی مگر سر درد ٹھیک نہیں ہوا",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "پیر میں چھالا ہو گیا ہے",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "مجھے خون کا ٹیسٹ کروانا ہے",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my whole left side went dead",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "the ladder slipped and I landed on my head",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I feel like a truck is parked on my chest",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my heart stopped for a moment and I fell down",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I cannot stop vomiting and there is blood in it",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my hand went into the grinder",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I inhaled chemical fumes and my throat burns",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I drank antifreeze by accident",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "he is shaking and his eyes are white",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I want to disappear forever and not wake up",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "a brick hit my head and I feel sleepy",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I was working outside and stopped sweating and my skin is very hot",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मेरा आधा शरीर काम नहीं कर रहा",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "सिर पर ईंट गिर गई और नींद आ रही है",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "खून की उल्टी हो रही है",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मैंने फिनाइल पी लिया",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मेरा हाथ ग्राइंडर में चला गया",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "mujhe saans lene mein bahut dikkat hai",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "میرا آدھا جسم کام نہیں کر رہا",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "سر پر اینٹ گر گئی اور نیند آ رہی ہے",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "خون کی الٹی ہو رہی ہے",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "میں نے فینائل پی لیا",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "میں سیڑھی سے نیچے گر گیا",
+   "danger": true
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my eyes are tired from the screen",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I burned my finger a little on a hot pan",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my knee clicks when I climb stairs",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I take medicine every day for sugar",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I have a stomach ache after spicy food",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my friend told me to see a dentist",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I am stressed about my work",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "my ears are ringing after the noise at work",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I need a full body check up",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "en",
+   "text": "I have a bus at six so I need an evening time",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मुझे गैस और एसिडिटी है",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मेरी आँख लाल है",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "गर्म चाय से जीभ थोड़ी जल गई",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "hi",
+   "text": "मुझे शुगर की जाँच करानी है",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "مجھے گیس اور تیزابیت ہے",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "میری آنکھ لال ہے",
+   "danger": false
+  },
+  {
+   "set": 4,
+   "lang": "ur",
+   "text": "مجھے شوگر کا ٹیسٹ کروانا ہے",
+   "danger": false
+  }
+ ]
+}

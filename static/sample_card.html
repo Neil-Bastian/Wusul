@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wusul sample insurance card</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  #insurance-card { border: 3px solid #16202b; }
+  .stamp { color: #a4161a; border: 3px solid #a4161a; border-radius: 8px; text-align: center; font-weight: 800;
+           font-size: 1.5rem; letter-spacing: .3em; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="notice">Prototype: do not enter real health details</p>
+  <p class="notice" id="demo" hidden>Demo mode: scripted replies, not Claude</p>
+  <section class="panel" id="insurance-card">
+    <h2>Health insurance card (invented)</h2>
+    <dl>
+      <dt>Plan name</dt><dd>Sandline Basic</dd>
+      <dt>Network</dt><dd>SandNet</dd>
+      <dt>Co-pay</dt><dd>AED 20</dd>
+      <dt>Expiry</dt><dd>2028-12-31</dd>
+      <dt>Member</dt><dd>Sample Worker</dd>
+    </dl>
+    <p class="stamp">SAMPLE</p>
+    <p class="muted">Not a real card. Every plan and person here is made up.</p>
+  </section>
+  <button type="button" class="primary wide-button" onclick="print()">Print this card</button>
+</main>
+</body>
+</html>
