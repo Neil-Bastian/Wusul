@@ -149,7 +149,7 @@ export class Worker {
 
   askName() {
     this.mount(`<form class="panel enter" data-form="name"><div data-head></div><p class="note">${esc(t('nameHint'))}</p>
-      <input class="field" id="name" name="name" maxlength="30" autocomplete="given-name" required value="${esc(this.draft.name || (this.engine.practice ? 'Ravi' : ''))}" aria-label="${esc(t('nameQ'))}">
+      <input class="field" id="name" name="name" maxlength="30" autocomplete="given-name" required value="${esc(this.draft.name || (this.engine.practice ? 'Neil' : ''))}" aria-label="${esc(t('nameQ'))}">
       <button class="go">${esc(t('next'))}</button></form>`, { head: t('nameQ'), speak: [t('nameQ'), t('nameHint')] });
     this.setupMap();
   }
