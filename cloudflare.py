@@ -10,6 +10,7 @@ import logging
 import os
 import re
 import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
@@ -18,6 +19,8 @@ import httpx
 API = os.environ.get("CLOUDFLARE_BASE") or "https://api.cloudflare.com/client/v4"  # CLOUDFLARE_BASE is for tests
 FIRST, SECOND = "@cf/google/gemma-4-26b-a4b-it", "@cf/openai/gpt-oss-120b"  # Gemma also reads photos and costs about a quarter
 LISTENER = "@cf/openai/whisper-large-v3-turbo"
+PATIENCE = 3.5  # seconds before the second model is asked as well
+_asking = ThreadPoolExecutor(max_workers=24)
 LEAST_TOKENS = 1500  # both models may think before they answer, and that counts too
 log = logging.getLogger("wusul")
 _ids = itertools.count(1)
@@ -144,6 +147,7 @@ class Client:
         photo = any(isinstance(m["content"], list) for m in chat if m["role"] == "user")
         names = {t["name"] for t in tools or ()}
         models = [first_model()] + ([SECOND] if not photo and first_model() != SECOND else [])
+        bodies = []
         for model in models:
             body = {"model": model, "messages": chat, "max_tokens": max(max_tokens, LEAST_TOKENS), "temperature": 0}
             if model == SECOND:
@@ -155,11 +159,24 @@ class Client:
             if tools:
                 body |= {"tool_choice": "auto", "tools": [{"type": "function", "function": {
                     "name": t["name"], "description": t["description"], "parameters": t["input_schema"]}} for t in tools]}
-            try:
-                return self._read(call("v1/chat/completions", body), schema, names)
-            except Problem as problem:
-                if problem.code in ("used_up", "bad_key", "no_account") or model == models[-1]:
-                    raise
+            bodies.append(body)
+        return self._first_good(bodies, schema, names)
+
+    def _first_good(self, bodies, schema, names):
+        """Most answers take about a second, but now and then one hangs. Then the second model is asked too, and the first good answer wins."""
+        ask = lambda body: _asking.submit(lambda: self._read(call("v1/chat/completions", body), schema, names))
+        running, waiting = [ask(bodies[0])], bodies[1:]
+        while True:
+            done, _ = wait(running, timeout=PATIENCE if waiting else None, return_when=FIRST_COMPLETED)
+            for one in done:
+                problem = one.exception()
+                if not problem:
+                    return one.result()
+                running.remove(one)
+                if getattr(problem, "code", "") in ("used_up", "bad_key", "no_account") or not (running or waiting):
+                    raise problem
+            if waiting:
+                running.append(ask(waiting.pop(0)))
 
     @staticmethod
     def _read(answer, schema, names):

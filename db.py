@@ -30,6 +30,7 @@ CASE_DEFAULTS = {
     "visit_pack": None, "leave_request": None, "med_schedule": None,
     "account_id": None, "visit_kind": "general", "gp_first": False, "no_clinics": False, "opened": None,
     "requests": 0, "followup": None, "card_pending": None, "rx_pending": None, "rx": None,
+    "stop": None, "corrected": 0,
 }
 
 

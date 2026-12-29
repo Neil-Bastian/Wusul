@@ -135,7 +135,8 @@ export class PracticeEngine {
     const found = danger(text, this.flags);
     if (found) {
       this.log('safety_check', 'danger: stopped');
-      Object.assign(c, { escalated: true, emergency: true, status: 'escalated', shown: null, options: [] });
+      const self = found === 'self_harm';
+      Object.assign(c, { escalated: true, emergency: true, status: 'escalated', shown: null, options: [], stop: { sign: found, by: 'words', text: self ? null : text, question: self ? null : c.question, can_correct: !self && (c.corrected || 0) < 2 } });
       this.log('escalate_to_human', `Emergency words: ${found}`);
       this.say('wusul', this.flags.message[c.language]);
       return this.state();
@@ -154,9 +155,16 @@ export class PracticeEngine {
     return this.state();
   }
 
+  async correct(text) {
+    const { language, name, shift_start, shift_end, consent, card, visit_kind, corrected } = this.case;
+    await this.start({ consent, language, name, shift_start, shift_end });
+    Object.assign(this.case, { card, visit_kind, corrected: (corrected || 0) + 1, question: '?' });
+    return this.message(text);
+  }
+
   async card() {
     await pause(1500);
-    this.case.card_pending = { plan_name: 'Sandline Basic', network: 'SandNet', copay: 20, expiry: '2028-12-31', problem: null };
+    this.case.card_pending = { plan_name: 'Sandline Basic', network: 'SandNet', copay: 15, expiry: '2028-12-31', problem: null };
     return { state: this.state(), sample: true };
   }
 
@@ -193,7 +201,7 @@ export class PracticeEngine {
 
   search() {
     const c = this.case;
-    this.log('get_case', `${c.card.plan_name}, ${c.refusals.length} refusals`);
+    this.log('get_case', `${c.card.plan_name}, ${c.refusals.length} refusal${c.refusals.length === 1 ? '' : 's'}`);
     const offers = this.rank().map(o => ({ ...o, id: this.nextId++, status: 'found' }));
     c.gp_first = c.visit_kind === 'specialist';
     this.log('search_clinics', (c.gp_first ? 'general doctor first. ' : '') + (offers.map(o => `${o.clinic} ${o.slot.slice(11)}`).join('; ') || 'nothing left, sent to a person'));
@@ -321,7 +329,7 @@ export class PracticeEngine {
     c.rx_pending = null;
     c.med_schedule = {
       items: rx.medicines.map(m => ({ name: m.name, dose: m.dose, times: DOSES[m.times_per_day], instructions: m.instructions, days: m.days })),
-      refill_date: dayPlus(uae(), Math.min(...rx.medicines.map(m => m.days))), follow_up_date: rx.follow_up_date,
+      last_day: dayPlus(uae(), Math.max(...rx.medicines.map(m => m.days)) - 1), follow_up_date: rx.follow_up_date,
     };
     this.log('make_med_schedule', `${rx.medicines.length} medicines`);
     return this.state();

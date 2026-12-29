@@ -209,7 +209,10 @@ html .quote:focus-visible { outline: none; border-color: var(--mint); }
 
 /* Emergency */
 .on-coral .full { justify-content: space-between; text-align: center; padding-top: 24px; } .on-coral h1 { font-size: clamp(38px, 11cqw, 60px); }
-.call { flex: 1; max-height: 460px; margin: 22px 0; border-radius: 40px; background: var(--ink); color: var(--paper); display: grid; place-content: center; justify-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: clamp(50px, 15.5cqw, 92px); line-height: 1; padding: 16px; } .call svg { width: 92px; height: 92px; color: var(--coral); }
+.call { flex: 1 0 auto; max-height: 300px; margin: 2px 0; border-radius: 36px; background: var(--ink); color: var(--paper); display: grid; place-content: center; justify-items: center; gap: 6px; text-decoration: none; font-weight: 800; font-size: clamp(40px, 12.5cqw, 84px); line-height: 1.12; padding: 18px 14px; } .call svg { width: 56px; height: 56px; color: var(--coral); } .call small { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.why-stop { background: var(--paper); color: var(--ink); border-radius: 26px; padding: 16px 20px; text-align: start; display: grid; gap: 8px; } .why-stop h2 { font-size: 24px; line-height: 1.1; margin: 0; }
+.why-stop .heard { display: grid; font-size: 18px; line-height: 1.3; } .why-stop .heard span { font-size: 16px; opacity: .72; } .why-stop q { font-weight: 700; quotes: "“" "”"; overflow-wrap: anywhere; } .why-stop .means { font-size: 20px; font-weight: 700; line-height: 1.25; } .why-stop .small { margin: 0; }
+.outs { display: grid; gap: 10px; } .outs [data-act=meant] { border: 3px solid var(--ink); } .on-coral .full { justify-content: flex-start; padding-top: 12px; } .on-coral h1 { font-size: clamp(30px, 8.6cqw, 52px); }
 
 /* Sheets */
 #sheet { position: fixed; inset: 0; z-index: 5; visibility: hidden; } #sheet.open { visibility: visible; }

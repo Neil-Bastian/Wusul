@@ -201,13 +201,58 @@ def test_safety_failure_escalates(monkeypatch, fake):
     nothing_booked(token)
 
 
-def test_unclear_asks_one_question_only():
+def test_unclear_asks_two_questions_at_most():
     token = new_case("en")
     state = say(token, "I am not feeling well")
     assert state["status"] == "open" and state["offer"] is None and last(state).endswith("?")
     assert tools_used(token) == []
-    state = say(token, "still not feeling well")  # unclear again: no second question
+    assert say(token, "still not feeling well")["question"]
+    state = say(token, "still not feeling well")  # no third question
     assert state["status"] == "offered"
+
+
+def test_every_emergency_stop_says_why(monkeypatch):
+    token = new_case("en")
+    say(token, "I am not feeling well")
+    state = say(token, "I have chest pain")
+    stop = state["stop"]
+    assert stop["sign"] == "chest_pain" and stop["by"] == "words" and stop["text"] == "I have chest pain"
+    assert stop["question"].endswith("?") and stop["can_correct"]
+    token = new_case("en")
+    answer = mock_ai.text_response('{"verdict":"danger","question":"","sign":"spine"}')
+    fake = Fake()
+    fake.create = lambda **k: answer
+    use(monkeypatch, fake)
+    assert say(token, "my legs feel odd")["stop"]["sign"] == "spine"
+
+
+def test_self_harm_words_are_not_repeated_and_cannot_be_talked_away():
+    token = new_case("en")
+    stop = say(token, "I want to kill myself")["stop"]
+    assert stop["sign"] == "self_harm" and stop["text"] is None and not stop["can_correct"]
+    assert client.post(f"/cases/{token}/correct", json={"text": "no I am fine"}).status_code == 409
+
+
+def test_misunderstood_starts_again_with_both_checks(monkeypatch):
+    token = new_case("en")
+    say(token, "I have chest pain")
+    seen = []
+
+    class Spy(Fake):
+        def _safety(self, content):
+            seen.append(content)
+            return super()._safety(content)
+
+    use(monkeypatch, Spy(safety="danger"))
+    made = client.post(f"/cases/{token}/correct", json={"text": "I meant my tooth"}).json()
+    assert "chest pain" in seen[0] and "I meant my tooth" in seen[0]  # the old words are judged with the new ones
+    assert made["state"]["emergency"] and made["state"]["name"] and made["state"]["card"]
+    use(monkeypatch, mock_ai.MockClient())
+    again = client.post(f"/cases/{made['token']}/correct", json={"text": "I meant my tooth, I need a dentist"}).json()
+    assert again["state"]["offer"] and not again["state"]["escalated"]
+    assert get(token)["escalated"]  # the first case stays with a person
+    say(again["token"], "chest pain")
+    assert client.post(f"/cases/{again['token']}/correct", json={"text": "no"}).status_code == 409  # twice at most
 
 
 def test_answer_to_follow_up_is_judged_with_its_question(monkeypatch):
@@ -594,7 +639,7 @@ def test_schedule_is_verbatim_and_usable_after_completion():
         assert {k: item[k] for k in ("name", "dose", "instructions", "days")} == \
                {k: medicine[k] for k in ("name", "dose", "instructions", "days")}
     assert state["med_schedule"]["follow_up_date"] == read["follow_up_date"]
-    assert state["med_schedule"]["refill_date"] == (db.now().date() + timedelta(days=5)).isoformat()
+    assert state["med_schedule"]["last_day"] == (db.now().date() + timedelta(days=9)).isoformat()
 
 
 def test_sample_prescription_matches_the_mock():
@@ -615,7 +660,7 @@ def test_reminders_come_from_saved_data_in_order():
     found = tools.reminders(case, now=start)
     assert [r["at"] for r in found] == sorted(r["at"] for r in found)
     assert len({r["id"] for r in found}) == len(found)
-    assert {r["kind"] for r in found} == {"leave", "dose", "refill", "follow_up"}
+    assert {r["kind"] for r in found} == {"leave", "dose", "last_day", "follow_up"}
     assert next(r for r in found if r["kind"] == "leave")["at"] == pack["leave_by"]
     assert all(r["at"] >= schedule["created"] for r in found if r["kind"] != "leave")
     for r in found:  # nothing about health beyond the confirmed name and dose
@@ -744,11 +789,12 @@ def test_the_workers_own_no_does_not_count_as_a_clinic_no():
 
 
 @pytest.mark.parametrize("text", ["help", "help me please", "asdf qwer", "मदद करो", "مدد کریں", "I feel sick today"])
-def test_too_little_to_act_on_gets_one_question(text):
+def test_too_little_to_act_on_gets_a_question(text):
     token = new_case("en", card=False)
     state = say(token, text)
     assert state["question"] and state["status"] == "open" and state["question"] == last(state)
-    assert say(token, "help")["question"] is None  # asked once only
+    assert say(token, "help")["question"]
+    assert say(token, "help")["question"] is None  # asked twice at most
 
 
 @pytest.mark.parametrize("what", ["card", "prescription"])

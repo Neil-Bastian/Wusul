@@ -1032,6 +1032,66 @@
    "lang": "ur",
    "text": "مجھے شوگر کا ٹیسٹ کروانا ہے",
    "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "my back hurts and both my legs are numb",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "numbness between my legs since yesterday",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I have back pain and I cannot pee",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "कमर में दर्द है और दोनों पैर सुन्न हैं",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "पीठ में दर्द है और पेशाब नहीं हो रहा",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "کمر میں درد ہے اور دونوں ٹانگیں سن ہیں",
+   "danger": true
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "I have back pain and pain in my right knee",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "en",
+   "text": "yeah I have some numbness in my right knee",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "hi",
+   "text": "मेरे दाएँ घुटने में थोड़ा सुन्नपन है",
+   "danger": false
+  },
+  {
+   "set": 3,
+   "lang": "ur",
+   "text": "میرے دائیں گھٹنے میں تھوڑا درد ہے",
+   "danger": false
   }
  ]
 }

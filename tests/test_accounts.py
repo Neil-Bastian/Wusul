@@ -47,8 +47,8 @@ def case(c, name="Ravi", language="en", text="I have a cough"):
 
 
 def private_routes():
-    """Read from the app itself, so a new route cannot be forgotten."""
-    open_to_all = {"/config", "/me", "/sign-in", "/join", "/guest", "/sign-out", "/health", "/", "/worker", "/clinic", "/employer", "/admin"}
+    """Read from the app itself, so a new route cannot be forgotten. /speak checks by itself: test_the_apps_own_sentences_are_saved."""
+    open_to_all = {"/config", "/me", "/sign-in", "/join", "/guest", "/sign-out", "/health", "/speak", "/", "/worker", "/clinic", "/employer", "/admin"}
     for route in web.app.routes:
         for method in getattr(route, "methods", None) or ():
             if method != "HEAD" and not route.path.endswith(".html") and (route.path not in open_to_all or (method, route.path) == ("DELETE", "/me")):

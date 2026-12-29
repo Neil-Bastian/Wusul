@@ -78,10 +78,10 @@ class MockClient:
         verdict = self.safety or ("danger" if any(w in message for w in DANGER) else
                                   "unclear" if tools.unclear(message) else "ok")
         question = QUESTIONS[language] if verdict == "unclear" else ""
-        return text_response(json.dumps({"verdict": verdict, "question": question}, ensure_ascii=False))
+        return text_response(json.dumps({"verdict": verdict, "question": question, "sign": "other" if verdict == "danger" else "none"}, ensure_ascii=False))
 
     def _card(self):
-        return self.card or {"plan_name": "Sandline Basic", "network": "SandNet", "copay": 20, "expiry": "2028-12-31"}
+        return self.card or {"plan_name": "Sandline Basic", "network": "SandNet", "copay": 15, "expiry": "2028-12-31"}
 
     def _prescription(self):
         return self.rx or {

@@ -2,7 +2,17 @@
 
 For someone who does not code. You will need a hosting account that can run a **Dockerfile**, and about an hour. Nothing here has been put online yet, and the Dockerfile has not been built on a real host.
 
-## Before you start
+## The quick free way: Render
+`render.yaml` in this folder already holds every setting except your keys.
+
+1. Put this folder in a **private** GitHub repository.
+2. On Render, choose **New**, then **Blueprint**, and pick that repository.
+3. Type your three keys when Render asks: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `GROQ_API_KEY`. They are in your own `.env`.
+4. Press **Apply** and wait until it says Live. Your admin password is on the service page, under Environment.
+
+What free means: the app sleeps after 15 minutes without visitors and takes about a minute to wake, and accounts are erased each time it sleeps or restarts. Practice mode needs no old accounts, so the demo still works. For real use, follow the longer guide below.
+
+## The longer way: before you start
 1. Run Wusul on your own computer with your keys, and complete the demo twice.
 2. Set a monthly spending limit in your Claude account, if you use Claude. Cloudflare and Groq stop by themselves when their free amount is used up.
 3. Put this folder in a **private** GitHub repository. Check that `.env` is not in it.

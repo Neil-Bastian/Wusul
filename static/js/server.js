@@ -43,6 +43,8 @@ export class ServerEngine {
 
   poll() { return call('GET', `/cases/${this.token}`); }
   message(text) { return call('POST', `/cases/${this.token}/message`, { text }); }
+  /** "You misunderstood me": a new case that keeps the card, name and shift, and checks the new words with the old ones. */
+  async correct(text) { const made = await call('POST', `/cases/${this.token}/correct`, { text }); this.token = made.token; return made.state; }
   approve(offer_id) { return call('POST', `/cases/${this.token}/approve`, { offer_id }); }
   decline(offer_id) { return call('POST', `/cases/${this.token}/decline`, { offer_id }); }
   choose(offer_id) { return call('POST', `/cases/${this.token}/choose`, { offer_id }); }

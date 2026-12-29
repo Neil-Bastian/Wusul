@@ -865,6 +865,42 @@
      "پی|پی لیا|نگل"
     ]
    ]
+  },
+  "spine": {
+   "en": [
+    [
+     "numb|numbness|no feeling|cant feel|cannot feel|lost feeling",
+     "both legs|both my legs|both of my legs|between my legs|between the legs|groin|private parts|genitals"
+    ],
+    [
+     "back pain|back hurts|my back|back ache|backache",
+     "cant pee|cannot pee|cant urinate|cannot urinate|cant pass urine|cannot pass urine|lost control of my bladder|wet myself|soiled myself"
+    ]
+   ],
+   "hi": [
+    [
+     "सुन्न|सुन्नपन",
+     "दोनों पैर|दोनों पैरों|दोनों टांग|दोनों टाँगें|दोनों टाँगों|टांगों के बीच|पैरों के बीच|जांघों के बीच"
+    ],
+    [
+     "कमर|पीठ",
+     "पेशाब नहीं|पेशाब रुक|पेशाब पर काबू नहीं"
+    ],
+    [
+     "sunn|sun",
+     "dono pair|dono pairon|dono pairo|dono tang|dono taang|dono tango"
+    ]
+   ],
+   "ur": [
+    [
+     "سن|سن پن",
+     "دونوں ٹانگیں|دونوں ٹانگوں|دونوں پاؤں|ٹانگوں کے بیچ|ٹانگوں کے درمیان"
+    ],
+    [
+     "کمر|پیٹھ",
+     "پیشاب نہیں|پیشاب رک|پیشاب پر قابو نہیں"
+    ]
+   ]
   }
  }
 }

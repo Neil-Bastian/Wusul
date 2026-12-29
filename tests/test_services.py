@@ -1,4 +1,6 @@
 """Groq and Cloudflare, with every answer faked. Nothing leaves this computer and no key is needed."""
+import threading
+import time
 import io
 import json
 import wave
@@ -121,7 +123,8 @@ def test_the_ai_can_never_book_without_a_yes(monkeypatch, cloud):
 
 def test_the_second_model_steps_in_and_bad_answers_are_not_trusted(monkeypatch, cloud):
     net = Web(monkeypatch, said("I think it is fine"), said('Sure! {"verdict": "danger", "question": ""} Take care.'))
-    assert agent.safety_call({"language": "en", "followup": None}, "x")["verdict"] == "danger"
+    found = agent.safety_call({"language": "en", "followup": None}, "x")
+    assert found["verdict"] == "danger" and found["sign"] == "other"  # no reason given: it still stops, with a general reason
     assert [s["json"]["model"] for s in net.sent] == [cloudflare.FIRST, cloudflare.SECOND]
     Web(monkeypatch, said('{"verdict": "maybe", "question": ""}'))
     assert agent.safety_call({"language": "en", "followup": None}, "x") is None  # and then a person takes over
@@ -225,6 +228,25 @@ def test_long_text_is_spoken_in_pieces_and_joined(monkeypatch):
     assert TestClient(web.app).post("/speak", json={"text": "x"}).status_code == 401
 
 
+def test_the_apps_own_sentences_are_saved_but_never_a_workers_words(monkeypatch, tmp_path):
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setenv("WUSUL_DB", str(tmp_path / "a.db"))
+    c = TestClient(web.app)  # not signed in yet, as on the first screens
+    net = Web(monkeypatch, wav(100))
+    text = "What is your first name? The clinic will call this name."
+    assert c.post("/speak", json={"text": text}).status_code == 200
+    assert len(list((tmp_path / "voice_cache").glob("*.wav"))) == 1
+    media._spoken.clear()  # as after a restart
+    assert c.post("/speak", json={"text": text}).status_code == 200 and len(net.sent) == 1
+    for private in ("I have tooth pain", "Is this right? I have tooth pain", "Tonight. 7:30 PM. 20 dirhams."):
+        assert not media.is_fixed(private) and c.post("/speak", json={"text": private}).status_code == 401
+    w, _ = worker()
+    assert w.post("/speak", json={"text": "I have tooth pain"}).status_code == 200
+    assert len(list((tmp_path / "voice_cache").glob("*.wav"))) == 1
+    media.speak("Call 998.")
+    assert net.sent[-1]["json"]["input"] == "Call nine nine eight."
+
+
 def test_every_fixed_sentence_has_a_recording():
     folder = check.ROOT / "static" / "voice"
     words = (check.ROOT / "static" / "js" / "words.js").read_text(encoding="utf-8")
@@ -260,3 +282,40 @@ def test_the_checker_says_what_is_wrong_in_plain_words(monkeypatch, capsys, clou
     assert "did not accept the token" in out and "SECRET" not in out
     Web(monkeypatch, verdict(), said(json.dumps(CARD)), {"text": "What is your first name?"}, wav(10))
     assert check.main() == 0 and "PROBLEM" not in capsys.readouterr().out
+
+
+def test_the_red_screen_voice_is_prepared_once_and_only_from_fixed_sentences(monkeypatch, tmp_path):
+    monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setenv("WUSUL_DB", str(tmp_path / "a.db"))
+    texts = media.emergency_readings()
+    assert texts[0].startswith("This may be an emergency. Call 998.") and all(media.is_fixed(t) and len(t) < 190 for t in texts)
+    net = Web(monkeypatch, wav(100))
+    media.prepare_voice(pause=0)
+    media.prepare_voice(pause=0)
+    assert len(net.sent) == len(texts) < 40
+
+
+def test_a_stalled_model_does_not_keep_the_worker_waiting(monkeypatch, cloud):
+    monkeypatch.setattr(cloudflare, "PATIENCE", 0.1)
+
+    def slow(path, body, timeout=40):
+        if body["model"] == cloudflare.FIRST:
+            threading.Event().wait(1.5)  # time.sleep is switched off here
+            return verdict("ok")
+        return verdict("danger")
+
+    monkeypatch.setattr(cloudflare, "call", slow)
+    begun = time.time()
+    assert agent.safety_call({"language": "en", "followup": None}, "x")["verdict"] == "danger" and time.time() - begun < 1
+
+
+def test_no_ai_is_asked_when_there_is_nothing_to_decide(monkeypatch, cloud):
+    c, token = worker()
+    net = Web(monkeypatch, verdict())
+    state = c.post(f"/cases/{token}/message", json={"text": "I have a cough"}).json()
+    assert len(net.sent) == 1 and state["messages"][-1]["text"] == agent.TEXT["en"]["card"]  # the safety check only
+    c, token = with_card()
+    Web(monkeypatch, verdict(), said("", ("search_clinics", {"kind": "general"})), said("I found one."))
+    offer = c.post(f"/cases/{token}/message", json={"text": "I have a cough"}).json()["offer"]
+    net = Web(monkeypatch)
+    assert c.post(f"/cases/{token}/approve", json={"offer_id": offer["id"]}).json()["status"] == "requested" and not net.sent

@@ -21,7 +21,7 @@ Talk to 10 shift workers, 3 clinic receptionists and 2 people who buy insurance 
 ## 2 people who buy worker insurance (employer HR, a camp manager or a broker)
 1. What happens today when a worker is ill during a shift? What does it cost you?
 2. Show the employer page. Is it a problem that you cannot see who went?
-3. "This would cost AED ____ for each worker each month." Say your price, then wait. Would you pay it, yes or no? Why?
+3. "This would cost AED ____ a month for the whole company." Say your price, then wait. Would you pay it, yes or no? Why?
 4. Who else would have to agree?
 
 ## Count it

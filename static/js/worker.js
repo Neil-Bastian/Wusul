@@ -218,7 +218,7 @@ export class Worker {
       this.scene.listen(box.top + box.height / 2, () => { const v = voice.level(); button.style.setProperty('--level', v.toFixed(2)); return v; });
     };
     if (!this.engine.hears) { // the page version: no microphone, so an example is played and named as one
-      const text = t(this.worsening ? 'ex3' : 'ex1');
+      const text = t(this.correcting ? 'exMeant' : this.worsening ? 'ex3' : 'ex1');
       live(t('example'));
       await voice.playExample(text);
       return this.afterVoice(text);
@@ -260,7 +260,7 @@ export class Worker {
   }
 
   askType() {
-    const examples = this.engine.practice ? `<p class="note">${esc(t('tryOne'))}</p><div class="tries">${(this.worsening ? ['exWorse', 'ex3'] : ['ex1', 'ex2', 'ex3']).map(k => `<button type="button" data-act="example" data-id="${k}">${esc(t(k))}</button>`).join('')}</div>` : '';
+    const examples = this.engine.practice ? `<p class="note">${esc(t('tryOne'))}</p><div class="tries">${(this.correcting ? ['exMeant'] : this.worsening ? ['exWorse', 'ex3'] : ['ex1', 'ex2', 'ex3']).map(k => `<button type="button" data-act="example" data-id="${k}">${esc(t(k))}</button>`).join('')}</div>` : '';
     this.mount(`<form class="panel enter" data-form="send"><div data-head></div>
       <textarea class="quote" id="words" name="words" rows="2" maxlength="2000" required aria-label="${esc(t('writeQ'))}"></textarea>
       <button class="go">${esc(t('send'))}</button>${examples}<button type="button" class="alt" data-act="again">${esc(t('back'))}</button></form>`, { head: t('writeQ') });
@@ -273,9 +273,9 @@ export class Worker {
     this.scene.asking(true);
     if (!this.scene.has('safe')) this.scene.look(110, 40, 420, 260);
     this.busy(t('checking'));
-    const next = await this.engine.message(words), worsening = this.worsening;
+    const worsening = this.worsening, next = await (this.correcting ? this.engine.correct(words) : this.engine.message(words));
     this.scene.asking(false);
-    this.worsening = false;
+    this.worsening = this.correcting = false;
     if (!worsening || next.escalated) return this.follow(next);
     if (next.question) { this.worsening = true; this.state = next; return this.askVoice(next.question); }
     await this.follow(next, true);
@@ -300,9 +300,9 @@ export class Worker {
     this.askVoice(t('changedQ'));
   }
 
-  tellAgain() { return this.worsening ? this.askVoice(this.state.question || t('changedQ')) : this.open(); }
+  tellAgain() { return this.worsening ? this.askVoice(this.correcting ? t('notMeantQ') : this.state.question || t('changedQ')) : this.open(); }
 
-  async calm() { this.worsening = false; return this.follow(await this.engine.poll(), true); }
+  async calm() { this.worsening = this.correcting = false; return this.follow(await this.engine.poll(), true); }
 
   // Following the case ---------------------------------------------------------
 
@@ -319,7 +319,7 @@ export class Worker {
     clearTimeout(this.timer);
     this.state = next;
     if (this.worsening && !next.escalated) return; // the worker is telling us something more urgent
-    this.worsening = false;
+    this.worsening = this.correcting = false;
     if (next.escalated) return next.emergency ? this.emergency(instant) : this.human();
     this.ground('');
     if (next.status !== 'completed' || next.rx_pending) scene.clearFlood();
@@ -576,7 +576,7 @@ export class Worker {
     this.scene.clearFlood();
     this.ground('');
     this.mount(`<div class="panel enter"><div data-head></div><ul class="day-line">${Object.keys(times).sort().map(time => `<li class="dose"><b>${time}</b><i></i><div>${times[time].map(m => `<p>${esc(m.name)}<small><bdi dir="ltr" lang="en">${esc(m.dose)}, ${esc(m.instructions)}</bdi></small></p>`).join('')}</div></li>`).join('')}</ul>
-      <div class="pair">${plan.refill_date ? `<p class="small">${esc(t('refill'))}<br><b style="font-size:21px">${esc(dateWord(plan.refill_date))}</b></p>` : ''}${plan.follow_up_date ? `<p class="small">${esc(t('follow'))}<br><b style="font-size:21px">${esc(dateWord(plan.follow_up_date))}</b></p>` : ''}</div>
+      <div class="pair">${plan.last_day ? `<p class="small">${esc(t('lastDay'))}<br><b style="font-size:21px">${esc(dateWord(plan.last_day))}</b></p>` : ''}${plan.follow_up_date ? `<p class="small">${esc(t('follow'))}<br><b style="font-size:21px">${esc(dateWord(plan.follow_up_date))}</b></p>` : ''}</div>
       <p class="small">${esc(t('askPharm'))}</p><button class="go" data-act="finish">${esc(t('finish'))}</button></div>`, { head: t('rxPlan') });
     this.scene.closeUp();
   }
@@ -595,8 +595,29 @@ export class Worker {
     this.sheet.close();
     await this.scene.fill('coral', instant ? middle() : null);
     this.ground('coral');
-    this.mount(`<div class="full" role="alert"><h1>${esc(t('danger'))}</h1><a class="call" href="tel:998">${icon('phone')}${esc(t('call'))}</a><p class="note" style="font-weight:700">${esc(t('callHint'))}</p><button class="alt" data-act="safe">${esc(t('safeNow'))}</button></div>`);
-    if (!instant) reader.say([t('danger'), t('call'), t('callHint')], this.engine); // said aloud at once, for someone who cannot read it
+    this.mount(`<div class="full" role="alert"><h1>${esc(t('danger'))}</h1><a class="call" href="tel:998">${icon('phone')}${esc(t('call'))}<small>${esc(t('callHint'))}</small></a>${this.whyStopped()}
+      <div class="outs">${this.state.stop?.can_correct ? `<button class="alt" data-act="meant">${icon('chat')}${esc(t('notMeant'))}</button>` : ''}<button class="alt" data-act="safe">${esc(t('safeNow'))}</button></div></div>`);
+    const stop = this.state.stop;
+    if (!instant) reader.say([t('danger'), t('call'), t('callHint'), ...(stop ? [t('whyStop'), t(`sign_${stop.sign}`), t('notDoctor')] : [])], this.engine); // said aloud at once, for someone who cannot read it
+  }
+
+  /** Never a stop without a reason: the worker's own words, what they can mean, and that Wusul can be wrong. */
+  whyStopped() {
+    const stop = this.state.stop;
+    if (!stop) return '';
+    const line = (label, words) => (words ? `<p class="heard"><span>${esc(label)}</span><q dir="auto">${esc(words.length > 130 ? `${words.slice(0, 127)}...` : words)}</q></p>` : '');
+    return `<section class="why-stop"><h2>${esc(t('whyStop'))}</h2>${line(t('iAsked'), stop.question)}${line(t('youSaid'), stop.text)}<p class="means">${esc(t(`sign_${stop.sign}`))}</p><p class="small">${esc(t('notDoctor'))}</p></section>`;
+  }
+
+  /** "You misunderstood me": the worker explains, and both checks look again at the old and the new words together. */
+  meant() {
+    clearTimeout(this.timer);
+    reader.stop();
+    this.scene.svg.classList.remove('stopped');
+    this.scene.clearFlood();
+    this.ground('');
+    this.worsening = this.correcting = true;
+    this.askVoice(t('notMeantQ'));
   }
 
   /** The way out asks once more, so nobody leaves an emergency by a wrong tap. The stopped case stays with a person. */
@@ -638,7 +659,7 @@ export class Worker {
     this.sheet.close();
     if (remove && (this.state || this.engine.me?.role)) await this.engine.remove();
     this.state = null;
-    this.toldFirst = this.worsening = this.preparing = false;
+    this.toldFirst = this.worsening = this.correcting = this.preparing = false;
     this.draft = {};
     this.ground('');
     this.scene.welcomed = false;
@@ -653,7 +674,7 @@ export class Worker {
     const actions = {
       listen: () => this.listen(), lang: () => this.lang(id),
       shift: () => { this.draft.shift = SHIFTS[id]?.slice(0, 2) || null; this.askConsent(); }, hours: () => this.askHours(), agree: () => this.agree(),
-      mic: () => this.mic(), type: () => this.askType(), again: () => this.tellAgain(), calm: () => this.calm(), worse: () => this.worse(), safe: () => this.safe(), 'safe-yes': () => { this.sheet.close(); reader.stop(); return this.again(); }, changed: () => this.changed(), example: () => { $('#words').value = t(id); $('#words').focus(); },
+      mic: () => this.mic(), type: () => this.askType(), again: () => this.tellAgain(), calm: () => this.calm(), worse: () => this.worse(), safe: () => this.safe(), meant: () => this.meant(), 'safe-yes': () => { this.sheet.close(); reader.stop(); return this.again(); }, changed: () => this.changed(), example: () => { $('#words').value = t(id); $('#words').focus(); },
       have: () => this.askAccount(false), fresh: () => { this.draft.fresh = true; this.askName(); }, 'sign-out': async () => { await this.engine.signOut(); return this.restart(false); },
       'gp-yes': () => { this.toldFirst = true; return this.offer(this.state.refusals.length > 0, false); }, letter: async () => this.follow(await this.engine.referral()),
       sample: async () => this.photo(id, await samplePhoto(id, this.state.now), true), 'card-yes': () => this.cardYes(), 'card-no': () => this.askCard(),
@@ -679,7 +700,7 @@ export class Worker {
   async again() {
     const { language, name, shift_start, shift_end } = this.state;
     this.scene.reset();
-    this.placed = this.toldFirst = this.worsening = this.preparing = false;
+    this.placed = this.toldFirst = this.worsening = this.correcting = this.preparing = false;
     this.state = null;
     return this.follow(await this.engine.start({ consent: true, language, name, shift_start, shift_end }));
   }

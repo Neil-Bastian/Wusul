@@ -324,7 +324,7 @@ def make_med_schedule(case_id):
         "created": db.now().isoformat(timespec="minutes"),
         "items": [{"name": m["name"], "dose": m["dose"], "times": DOSE_TIMES[m["times_per_day"]],
                    "instructions": m["instructions"], "days": m["days"]} for m in rx["medicines"]],
-        "refill_date": (today + timedelta(days=min(days))).isoformat() if days else None,
+        "last_day": (today + timedelta(days=max(days) - 1)).isoformat() if days else None,
         "follow_up_date": rx["follow_up_date"] or None,
     }
     db.update_case(case_id, med_schedule=schedule)
@@ -355,8 +355,8 @@ def reminders(case, now=None):
             for day in range(min(item["days"] or DAYS_IF_NOT_PRINTED, 90)):
                 dated += [{"kind": "dose", "at": f"{start + timedelta(days=day)}T{t}", "name": item["name"],
                            "dose": item["dose"]} for t in item["times"]]
-        for kind, key in (("refill", "refill_date"), ("follow_up", "follow_up_date")):
-            if schedule[key]:
+        for kind, key in (("last_day", "last_day"), ("follow_up", "follow_up_date")):
+            if schedule.get(key):
                 dated.append({"kind": kind, "at": f"{schedule[key]}T{DATE_REMINDER_TIME}"})
         found += [r for r in dated if r["at"] >= schedule["created"]]  # nothing from before the worker confirmed
     for number, r in enumerate(found):

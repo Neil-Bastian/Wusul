@@ -84,6 +84,8 @@ class Reader {
       const list = await this.list(lang, engine);
       this.context ??= new (window.AudioContext || window.webkitAudioContext)();
       await this.context.resume();
+      if (lang === 'en' && await this.oneVoice(pieces(parts), list, engine, turn)) return true;
+      if (turn !== this.turn) return true;
       const todo = pieces(parts).map(p => ({ ...p, id: list[p.key] }));
       const ready = todo.map(p => (p.id === undefined ? null : this.recording(lang, p.id).catch(() => null))); // fetched together, so there are no gaps
       for (const [n, p] of todo.entries()) {
@@ -96,6 +98,29 @@ class Reader {
     } catch (error) { console.warn('Reading aloud stopped:', error.name); all = false; }
     if (turn === this.turn) this.onChange?.(false);
     return all;
+  }
+
+  /** English in one voice from start to end: the app's sentences and the worker's own words alike.
+   *  False if that voice does not answer. Then the recordings take over, so nobody waits. */
+  async oneVoice(todo, list, engine, turn) {
+    if (!engine?.config?.speaks || Date.now() < (this.quietUntil || 0)) return false;
+    const runs = [];
+    for (const [n, p] of todo.entries()) {
+      const fixed = list[p.key] !== undefined, joined = p.key.startsWith('H') && todo[n + 1]?.key.startsWith('M') && !p.text.includes(' ');
+      const text = joined ? `${p.text}:` : p.text && !/[.?!:]$/.test(p.text) ? `${p.text}.` : p.text;
+      if (!text) continue;
+      const last = runs[runs.length - 1];
+      if (fixed && last?.fixed && last.text.length + text.length < 180) last.text += last.text.endsWith(':') ? text : ` ${text}`; else runs.push({ fixed, text }); // own words stay apart, so the server never saves them
+    }
+    const soon = (sound, seconds) => Promise.race([sound, new Promise((_, no) => setTimeout(() => no(new Error('slow')), seconds * 1000))]);
+    const sounds = runs.map(r => engine.speak(r.text).then(wav => this.context.decodeAudioData(wav)));
+    sounds.forEach(s => s.catch(() => {}));
+    try {
+      const ready = await soon(Promise.all(sounds), document.body.classList.contains('on-coral') ? 1.5 : 6); // all of it first, so the voice never changes half way
+      for (const sound of ready) { if (turn !== this.turn) return true; await this.play(sound, turn); }
+      if (turn === this.turn) this.onChange?.(false);
+      return true;
+    } catch { this.quietUntil = Date.now() + 60000; return false; }
   }
 
   async list(lang, engine) {
@@ -127,12 +152,6 @@ class Reader {
 
   /** A sentence with no recording, such as the worker's own words. */
   async fresh(text, lang, engine, turn) {
-    if (lang === 'en' && engine?.config.speaks && !this.groqOff) {
-      const wav = await engine.speak(text).catch(() => null);
-      if (turn !== this.turn) return true;
-      if (wav) { await this.play(await this.context.decodeAudioData(wav), turn); return true; }
-      this.groqOff = true; // do not make every next tap wait for a voice that does not answer
-    }
     return phoneVoice(text, () => turn !== this.turn);
   }
 }
@@ -307,7 +326,7 @@ export function samplePhoto(kind, now) {
     line('Health insurance card (sample, invented)', 50, 80, 32, 400);
     line('Plan: Sandline Basic', 50, 210, 66);
     line('Network: SandNet', 50, 320, 52);
-    line('Copay: AED 20', 50, 420, 52);
+    line('Copay: from AED 15', 50, 420, 52);
     line('Expiry: 2028-12-31', 50, 520, 52);
   } else {
     const follow = new Date(Date.parse(`${now.slice(0, 10)}T00:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10);

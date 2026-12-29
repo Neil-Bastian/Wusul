@@ -2,7 +2,9 @@
 import logging
 import os
 import secrets
+import threading
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
@@ -21,7 +23,14 @@ import media
 import tools
 
 load_dotenv(Path(__file__).parent / ".env")
-app = FastAPI(title="Wusul prototype", docs_url=None, redoc_url=None, openapi_url=None)
+@asynccontextmanager
+async def starting(_):
+    if os.environ.get("PREPARE_VOICE") != "0":  # switched off in tests
+        threading.Thread(target=media.prepare_voice, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Wusul prototype", lifespan=starting, docs_url=None, redoc_url=None, openapi_url=None)
 
 # Windows logs a scary but harmless traceback each time a browser tab drops its connection.
 logging.getLogger("asyncio").addFilter(
@@ -157,6 +166,19 @@ def stop_code(reason):
     return next((code for start, code in STOPS if str(reason).startswith(start)), "other")
 
 
+MOST_CORRECTIONS = 2  # after that, only "I am safe now" is left
+
+
+def why_stopped(case):
+    """What the red screen explains. Words about self harm are never repeated back, and that stop cannot be talked away."""
+    stop = case["stop"]
+    if not stop:
+        return None
+    private = stop["sign"] == "self_harm"
+    return {"sign": stop["sign"], "by": stop["by"], "text": None if private else stop["text"], "question": None if private else stop["question"],
+            "can_correct": not private and case["corrected"] < MOST_CORRECTIONS}
+
+
 def state(case_id):
     found = db.snapshot(case_id)
     if not found:
@@ -174,6 +196,7 @@ def state(case_id):
         # True only when the safety check itself saw danger; other stops go to a person without the red screen.
         "emergency": bool(case["escalated"] and str(case["escalation_reason"]).startswith(("Emergency words", "Safety check: danger"))),
         "stopped": stop_code(case["escalation_reason"]) if case["escalated"] else None,
+        "stop": why_stopped(case) if case["escalated"] else None,
         "question": case["followup"]["question"] if case["followup"] else None,
         "gp_first": case["gp_first"], "no_clinics": case["no_clinics"],
         "options": [o for o in offers[-3:] if o["status"] in ("found", "shown", "approved", "requested", "accepted")],
@@ -314,6 +337,24 @@ def message(token: str, me: Worker, body: Message, tasks: BackgroundTasks):
     return state(case_id)
 
 
+@app.post("/cases/{token}/correct")
+def correct(token: str, me: Worker, body: Message, tasks: BackgroundTasks):
+    """"You misunderstood me": a new case with the same details. The stopped case stays with a person."""
+    old = find(token, me)
+    if not old["escalated"] or not old["stop"] or not why_stopped(old)["can_correct"]:
+        raise HTTPException(409, "This stop cannot be corrected")
+    if not body.text.strip():
+        raise HTTPException(422, "Empty message")
+    if not tools.check_danger(body.text):
+        limit(me, "message", int(os.environ.get("MESSAGES_PER_DAY") or 60))
+    keep = ("consent", "language", "name", "shift_start", "shift_end", "plan_name", "network", "copay", "expiry", "visit_kind")
+    token = secrets.token_urlsafe(16)
+    case = db.create_case(token=token, account_id=me["id"], corrected=old["corrected"] + 1, **{k: old[k] for k in keep})
+    agent.correct_stop(old["id"], case["id"], body.text.strip())
+    tasks.add_task(auto_clinic, case["id"])
+    return {"token": token, "state": state(case["id"])}
+
+
 @app.post("/cases/{token}/approve")
 def approve(token: str, me: Worker, body: OfferChoice, tasks: BackgroundTasks):
     case_id = find(token, me)["id"]
@@ -389,10 +430,17 @@ async def transcribe(token: str, me: Worker, request: Request):
 
 
 @app.post("/speak")
-def speak(body: Speech, me: Worker):
-    """New English sentences only. Everything fixed is a recording, so this is rarely needed."""
-    limit(me, "speech", 60)
-    sound = media.speak(body.text)
+def speak(body: Speech, request: Request):
+    """English in one voice. The app's own sentences are saved after the first time, so they need no sign in and no new request."""
+    fixed = media.is_fixed(body.text)
+    if fixed:
+        auth.slow_down("speech", address(request), 300)
+    else:
+        me = signed_in(request, "worker")
+        if not me:
+            raise HTTPException(401, "sign_in")
+        limit(me, "speech", 60)
+    sound = media.speak(body.text, keep=fixed)
     if not sound:
         raise HTTPException(503, "no_speech")
     return Response(sound, media_type="audio/wav")

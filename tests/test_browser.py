@@ -32,7 +32,7 @@ class Server:
         self.url = f"http://127.0.0.1:{self.port}"
 
     def start(self):
-        env = {**os.environ, "WUSUL_MOCK": self.mock, "WUSUL_DB": str(self.db), "PRACTICE": self.practice, "ADMIN_PASSWORD": ADMIN}
+        env = {**os.environ, "WUSUL_MOCK": self.mock, "WUSUL_DB": str(self.db), "PRACTICE": self.practice, "ADMIN_PASSWORD": ADMIN, "PREPARE_VOICE": "0"}
         self.process = subprocess.Popen([sys.executable, "-m", "uvicorn", "app:app", "--port", str(self.port), "--log-level", "warning"], cwd=ROOT, env=env)
         for _ in range(100):
             try:
@@ -214,7 +214,8 @@ def test_emergency_stops_everything(person, language, words):
     call = page.locator(".call")
     expect(call).to_be_visible()
     assert "998" in call.inner_text() and call.get_attribute("href") == "tel:998"
-    assert page.locator("main button").count() == 1  # only the quiet way out, which asks once more
+    assert len(page.locator(".why-stop .means").inner_text()) > 15 and words in page.locator(".why-stop q").last.inner_text()  # it says why
+    assert page.locator("main button").count() == 2  # "you misunderstood me", and the quiet way out, which asks once more
     page.reload()
     expect(page.locator(".call")).to_be_visible()
     page.click("[data-act=safe]")
@@ -228,6 +229,19 @@ def test_emergency_stops_everything(person, language, words):
     page.reload()
     page.wait_for_selector(".mic")
     ask_dentist(page)  # and the new request works
+
+
+def test_misunderstood_goes_on_without_starting_over(person):
+    page = person()
+    begin(page, "en")
+    tell(page, "I have chest pain")
+    page.click("[data-act=meant]")
+    page.wait_for_selector(".mic")
+    assert "on-coral" not in page.evaluate("document.body.className")
+    tell(page, "I meant my tooth. I have tooth pain and need a dentist")
+    expect(page.locator("#sheet")).to_contain_text("998")  # it still reminds the worker that it can miss things
+    page.click("#sheet button[data-close]")
+    page.wait_for_selector("[data-act=sample][data-id=card]")
 
 
 @pytest.mark.parametrize("language", ["en", "hi", "ur"])
@@ -647,7 +661,7 @@ def test_voice_service_down_is_not_called_silence(live, talking_browser):
     expect(page.locator("#words")).to_be_visible()
 
 
-def test_reading_aloud_uses_recordings_and_groq_and_can_be_stopped(live, talking_browser):
+def test_reading_aloud_in_english_is_one_voice_and_can_be_stopped(live, talking_browser):
     cloud, server = live
     page = live_page(talking_browser, server)
     wanted = []
@@ -666,6 +680,21 @@ def test_reading_aloud_uses_recordings_and_groq_and_can_be_stopped(live, talking
     page.click("[data-act=listen]")
     page.wait_for_timeout(300)
     assert page.locator("#words").count() == 1
+    page.click("[data-act=back], [data-act=again]")
+    page.click(".mic")
+    page.wait_for_selector(".mic.live")
+    page.wait_for_timeout(1200)
+    page.click(".mic", force=True)
+    page.wait_for_selector("#words")
+    wanted.clear()
+    page.click("[data-act=listen]")
+    page.wait_for_timeout(1500)
+    assert cloud.paths().count("speech") >= 2 and not [w for w in wanted if w.endswith(".mp3")]  # the question and the worker's words, both by Groq
+    cloud.down = True
+    page.click("[data-act=again]")
+    page.click("[data-act=listen]")
+    page.wait_for_timeout(1500)
+    assert [w for w in wanted if w.endswith(".mp3")]  # Groq is gone: the recordings still speak
 
 
 @pytest.mark.parametrize("where", ["name", "words"])

@@ -1,0 +1,24 @@
+# Wusul on Render's free plan. The three marked "sync: false" are typed by you on Render's page, never saved here.
+services:
+  - type: web
+    name: wusul
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: PRACTICE
+        value: "1"
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: DAILY_AI_CALLS
+        value: "1500"
